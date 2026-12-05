@@ -317,7 +317,19 @@ tr:`0|Minhas contas
 320|Marcar como enviado
 321|Copiado
 322|Excluir este pagamento?
-323|{0} → {1}`,
+323|{0} → {1}
+324|Em andamento {0}
+325|Concluídas {0}
+326|Nenhuma conta em andamento
+327|Marcar esta conta como concluída
+328|Todos pagaram. Você pode marcar como concluída.
+329|Contas concluídas vão para “Concluídas” na tela inicial.
+330|Esta conta está concluída
+331|Voltar para em andamento
+332|Marcada como concluída
+333|Voltou para em andamento
+334|Há transferências não marcadas como enviadas. Concluir mesmo assim?
+335|Concluída em {0}`,
 howto:`
     <li><b>Crie um evento</b>: digite um nome, a moeda do acerto e os membros.</li>
     <li><b>Adicione um pagamento</b>: digite o valor e quem pagou e divida com pesos, porcentagens ou valores. Para outra moeda, basta escolhê-la e a conversão é automática.</li>

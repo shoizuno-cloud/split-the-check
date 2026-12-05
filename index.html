@@ -388,9 +388,10 @@ function applyS(){const r=document.documentElement;S.theme==='system'?r.removeAt
 const setS=(k,v)=>{S[k]=v;store.set('wakekko.settings',S);applyS()};
 applyS();
 const CONTACT='dev-jp@outlook.jp';
-const APP_VERSION='1.7 (2026-11-22)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
+const APP_VERSION='1.8 (2026-12-05)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
 /* 外から入ってくるデータ(バックアップ・共有リンク)は、形を確かめてから使う */
 function normEvent(e){
+  if(e&&e.closedAt!==undefined&&!Number.isFinite(e.closedAt))delete e.closedAt;
   if(e&&Array.isArray(e.members))e.members.forEach(m=>{
     if(m.pay&&!m.accts)m.accts=[m.pay];
     delete m.pay;
@@ -567,13 +568,16 @@ function onRates(){
 }
 
 /* ---- ホーム ---- */
+let homeTab='open';
 function viewHome(){
-  const cards=db.events.map(ev=>{
+  const open=db.events.filter(e=>!e.closedAt), closed=db.events.filter(e=>e.closedAt).sort((a,b)=>b.closedAt-a.closedAt);
+  if(!closed.length)homeTab='open';
+  const cards=(homeTab==='done'?closed:open).map(ev=>{
     const tot=ev.payments.reduce((a,p)=>a+calc(ev,p).totalMinor,0);
-    return `<a class="row-link" href="#/e/${ev.id}/pay"><span class="av" style="--h:215">${icon('users','')}</span><span class="grow"><span class="t">${esc(ev.name)}</span><br><span class="sub">${ev.members.length}人 ・ ${ev.payments.length}件 ・ ${ev.cur}</span></span><span class="amount">${fmtMinor(tot,ev.cur)}</span>${icon('chevron-right')}</a>`;
+    return `<a class="row-link" href="#/e/${ev.id}/pay"><span class="av" style="--h:215">${icon('users','')}</span><span class="grow"><span class="t">${esc(ev.name)}</span><br><span class="sub">${ev.members.length}人 ・ ${ev.payments.length}件 ・ ${ev.cur}</span>${ev.closedAt?`<br><span class="tag">${icon('check')}${_('完了日 {0}',new Date(ev.closedAt).toLocaleDateString(LOCALE))}</span>`:''}</span><span class="amount">${fmtMinor(tot,ev.cur)}</span>${icon('chevron-right')}</a>`;
   }).join('');
   return `<div class="large-title" style="padding-top:max(24px,env(safe-area-inset-top));display:flex;gap:8px;align-items:flex-start"><div style="flex:1;min-width:0"><h2>Let's split</h2><p>傾斜も為替もレシートも。割り勘をスムーズに。</p></div><div style="display:flex;margin:-4px -8px 0 0"><button class="icon-btn" data-act="qr-scan" aria-label="QRコードで追加">${icon('scan-qr-code')}</button><button class="icon-btn" data-act="settings" aria-label="設定">${icon('settings')}</button></div></div>
-  <main class="view">${installCard()}${db.events.length?`<h3 class="h3">イベント</h3><div class="list">${cards}</div>`:
+  <main class="view">${installCard()}${db.events.length?`${closed.length?`<div class="seg" role="radiogroup" aria-label="イベント" style="margin-bottom:12px">${[['open',`進行中 ${open.length}`],['done',`完了 ${closed.length}`]].map(([v,l])=>`<button role="radio" aria-checked="${homeTab===v}" data-act="home-tab" data-v="${v}">${l}</button>`).join('')}</div>`:'<h3 class="h3">イベント</h3>'}${cards?`<div class="list">${cards}</div>`:`<div class="empty">${icon('circle-check')}<p>進行中の会計はありません</p></div>`}`:
     `<div class="empty">${icon('hand-coins')}<h3>まずはイベントを作りましょう</h3><p>旅行・飲み会・ランチなど、割り勘したい集まりごとに作ります。</p>
      <ol class="steps"><li>メンバーを登録する</li><li>立て替えた支払いを記録する</li><li>「精算」で誰が誰にいくら払うか確認する</li></ol><button class="btn tonal" data-act="qr-scan" style="margin-top:16px">${icon('scan-qr-code')}QRコードで追加</button></div>`}
   </main>
@@ -693,7 +697,7 @@ function viewEvent(ev,tab){
     .map(([k,i,l])=>`<a href="#/e/${ev.id}/${k}" ${k===tab?'aria-current="page"':''}><span class="pill">${icon(i)}</span>${l}</a>`).join('');
   return `${header('',{back:'#/'}).replace('<h1></h1>',()=>'<h1>'+esc(ev.name)+'</h1>').replace(/<div class="actions">.*<\/div>/,`<div class="actions"><button class="icon-btn" data-act="share-link" aria-label="メンバーに共有">${icon('qr-code')}</button><button class="icon-btn" data-act="settings" aria-label="設定">${icon('settings')}</button></div>`)}
   <div class="large-title"><h2>${esc({pay:'支払い',settle:'精算',members:'メンバー'}[tab])}</h2></div>
-  <main class="view">${body}</main>
+  <main class="view">${ev.closedAt?`<div class="install">${icon('circle-check')}<div class="grow"><b>この会計は完了しています</b><br><button class="btn sm" data-act="ev-reopen">${icon('rotate-ccw')}進行中に戻す</button></div></div>`:''}${body}</main>
   ${tab==='pay'&&ev.members.length>=2?`<a class="btn fab" href="#/e/${ev.id}/p/new">${icon('plus')}支払いを追加</a>`:''}
   <nav class="tabbar" aria-label="イベントメニュー">${tabs}</nav>`;
 }
@@ -761,6 +765,8 @@ function tabSettle(ev){
   const xs=tr.length?tr.map((t,i)=>{const dn=ev.done?.[t.from+'>'+t.to]===t.v;return `<button class="xfer" data-act="xfer" data-i="${i}" data-done="${dn}" aria-label="${esc(mname(ev,t.from))}から${esc(mname(ev,t.to))}へ ${fmtMinor(t.v,ev.cur)}の振込先を開く">${av(ev,t.from,'sm')}<span class="nm">${esc(mname(ev,t.from))}</span>${icon('arrow-right')}${av(ev,t.to,'sm')}<span class="nm">${esc(mname(ev,t.to))}</span>${dn?`<span class="tag" style="background:var(--okc);color:var(--ok)">${icon('check')}送金済</span>`:''}<span class="amount">${fmtMinor(t.v,ev.cur)}</span><span class="go">${icon('chevron-right')}</span></button>`}).join(''):`<p style="display:flex;gap:8px;align-items:center;color:var(--ok);font-weight:700">${icon('circle-check')}精算は不要です</p>`;
   const rows=ev.members.map(m=>{const x=b[m.id],n=x.paid-x.owed;return `<tr><td>${esc(m.name)}</td><td>${fmtMinor(x.paid,ev.cur)}</td><td>${fmtMinor(x.owed,ev.cur)}</td><td class="${n>0?'pos':n<0?'neg':''}">${n>0?'+':n<0?'−':''}${fmtMinor(Math.abs(n),ev.cur)}</td></tr>`}).join('');
   const me=ev.me&&mem(ev,ev.me)?ev.me:null;
+  const allSent=tr.every(x=>ev.done?.[x.from+'>'+x.to]===x.v);
+  const closeCard=ev.closedAt?'':`<div class="card">${allSent?`<p style="color:var(--ok);font-weight:700;margin-bottom:8px">全員の送金が済みました。完了にできます。</p>`:''}<button class="btn ${allSent?'':'outline'} block" data-act="ev-close">${icon('circle-check')}この会計を完了にする</button><p class="sub" style="margin-top:8px">完了にした会計は、ホームの「完了」に移ります。</p></div>`;
   const mine=me?tr.map((t,idx)=>({t,idx})).filter(x=>x.t.from===me||x.t.to===me):[];
   const meCard=me?`<div class="card" style="background:var(--pc);color:var(--on-pc);border-color:transparent"><h3>あなたの精算</h3>${mine.length?mine.map(({t,idx})=>{const pay=t.from===me;return `<button class="xfer" data-act="xfer" data-i="${idx}" style="color:inherit"><span class="nm">${pay?`${esc(mname(ev,t.to))}さんに払う`:`${esc(mname(ev,t.from))}さんから受け取る`}</span><span class="amount">${fmtMinor(t.v,ev.cur)}</span><span class="go">${icon('chevron-right')}</span></button>`}).join(''):`<p>精算は不要です</p>`}</div>`:'';
   const acctCard=`<div class="card"><h3>メンバーの振込先</h3>${ev.members.map(m=>`<button class="acct-row" data-act="m-view" data-id="${m.id}" data-ai="${bestAcct(ev,m)}">${av(ev,m.id,'sm')}<span class="grow">${esc(m.name)}<small>${hasPay(m)?esc(acctLine((m.accts||[])[bestAcct(ev,m)]||{})):'未登録'}</small></span>${icon('chevron-right')}</button>`).join('')}</div>`;
@@ -768,6 +774,7 @@ function tabSettle(ev){
   <div class="card"><h3>メンバーごとの内訳</h3><div style="overflow-x:auto"><table class="t"><thead><tr><th>名前</th><th>立替</th><th>負担</th><th>差引</th></tr></thead><tbody>${rows}</tbody></table></div><p class="sub" style="margin-top:8px">差引がプラスなら受け取り、マイナスなら支払いです。</p></div>
   ${foreign.length?`<div class="card"><h3>為替レート</h3><div class="rate-chip">${icon('globe')}<span>${esc(rateStamp())}</span><button class="btn text sm" data-act="rates-refresh">${icon('refresh-cw')}更新</button></div>
   <p class="sub" style="margin:8px 0">外貨の支払い${foreign.length}件は、入力した時点のレートで換算して固定しています。</p><button class="btn tonal sm" data-act="rates-apply">${icon('refresh-cw')}最新レートで再計算する</button></div>`:''}
+  ${closeCard}
   ${acctCard}
   <div class="row2" style="gap:8px"><button class="btn block" data-act="copy-result">${icon('copy')}結果をコピー</button><button class="btn outline block" data-act="share-link">${icon('qr-code')}メンバーに共有</button></div>`;
 }
@@ -909,6 +916,7 @@ function savePayment(){
   p.title=p.title||dflt('pay');
   const i=ev.payments.findIndex(x=>x.id===p.id);
   if(i>=0)ev.payments[i]=p; else ev.payments.push(p);
+  delete ev.closedAt;
   save(); toast('保存しました'); go(`/e/${ev.id}/pay`);
 }
 
@@ -1025,7 +1033,7 @@ const b64uToBytes=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/'))
 let shareSeq=0;
 /* 共有用の内容。compression が使える端末では deflate で縮めて QR に収まりやすくする */
 async function shareUrl(ev,withPay){
-  const o=JSON.parse(JSON.stringify(ev)); delete o.done; delete o.me;
+  const o=JSON.parse(JSON.stringify(ev)); delete o.done; delete o.me; delete o.closedAt;
   if(!withPay)o.members.forEach(m=>delete m.accts);
   const base=location.origin+location.pathname;
   if(window.CompressionStream){
@@ -1220,9 +1228,15 @@ document.addEventListener('click',async e=>{
     const v=Math.max(0,round((parseFloat(inp.value)||0)+parseFloat(t.dataset.d),2));
     inp.value=v; inp.dispatchEvent(new Event('input',{bubbles:true})); break;}
   case 'rates-refresh':await refreshRates(true);render();break;
+  case 'home-tab':homeTab=t.dataset.v;render();break;
+  case 'ev-close':{
+    const left=transfers(balances(ev)).some(x=>ev.done?.[x.from+'>'+x.to]!==x.v);
+    if(left&&!confirm(_('まだ送金済みでない精算があります。完了にしますか？')))break;
+    ev.closedAt=Date.now(); save(); homeTab='done'; go('/'); toast('完了にしました'); break;}
+  case 'ev-reopen':delete ev.closedAt;save();homeTab='open';render();toast('進行中に戻しました');break;
   case 'rates-apply':{
     await refreshRates(true); let n=0;
-    ev.payments.forEach(p=>{if(p.cur!==ev.cur){const r=rate(p.cur,ev.cur);if(r){p.rate=r;p.rateManual=false;n++}}});
+    ev.payments.forEach(p=>{if(p.cur!==ev.cur){const r=rate(p.cur,ev.cur);if(r){p.rate=r;p.rateManual=false;n++;delete ev.closedAt}}});
     save();render();toast(n?`${n}件を最新レートで再計算しました`:'レートを取得できませんでした',!n);break;}
   case 'copy-result':copy(resultText(ev),'精算結果をコピーしました');break;
   case 'share-link':openShare();break;
@@ -1277,7 +1291,7 @@ document.addEventListener('click',async e=>{
       const old=db.events.find(x=>x.id===n.id);
       if(old){
         n.members.forEach(m=>{const om=old.members.find(x=>x.id===m.id); if(om?.accts&&!m.accts)m.accts=om.accts});
-        n.done=old.done; n.me=window._impMe||old.me; db.events[db.events.indexOf(old)]=n; nid=n.id;
+        n.done=old.done; if(JSON.stringify(n.payments)===JSON.stringify(old.payments))n.closedAt=old.closedAt; n.me=window._impMe||old.me; db.events[db.events.indexOf(old)]=n; nid=n.id;
       }
     }
     if(!nid){
@@ -1303,7 +1317,7 @@ document.addEventListener('click',async e=>{
   case 'scan-cam':$('#file-cam').click();break;
   case 'scan-pick':$('#file-pick').click();break;
   case 'pay-save':savePayment();break;
-  case 'pay-del':if(confirm(_('この支払いを削除しますか？'))){ev.payments=ev.payments.filter(p=>p.id!==D.id);save();go(`/e/${ev.id}/pay`)}break;
+  case 'pay-del':if(confirm(_('この支払いを削除しますか？'))){ev.payments=ev.payments.filter(p=>p.id!==D.id);delete ev.closedAt;save();go(`/e/${ev.id}/pay`)}break;
   }
 });
 function $$last(){const l=document.querySelectorAll('[data-f="iname"]');l[l.length-1]?.focus()}

@@ -317,7 +317,19 @@ tr:`0|Mes comptes
 320|Marquer comme envoyé
 321|Copié
 322|Supprimer ce paiement ?
-323|{0} → {1}`,
+323|{0} → {1}
+324|En cours {0}
+325|Terminés {0}
+326|Aucun compte en cours
+327|Marquer ce compte comme terminé
+328|Tout le monde a payé. Vous pouvez le marquer comme terminé.
+329|Les comptes terminés passent dans « Terminés » à l’accueil.
+330|Ce compte est terminé
+331|Remettre en cours
+332|Marqué comme terminé
+333|Remis en cours
+334|Certains virements ne sont pas marqués comme envoyés. Terminer quand même ?
+335|Terminé le {0}`,
 howto:`
     <li><b>Créez un événement</b> : saisissez un nom, la devise de règlement et les membres.</li>
     <li><b>Ajoutez un paiement</b> : saisissez le montant et qui a payé, puis répartissez-le avec des coefficients, des pourcentages ou des montants. Pour une devise étrangère, choisissez-la et la conversion est automatique.</li>

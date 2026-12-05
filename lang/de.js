@@ -317,7 +317,19 @@ tr:`0|Meine Konten
 320|Als gesendet markieren
 321|Kopiert
 322|Diese Zahlung löschen?
-323|{0} → {1}`,
+323|{0} → {1}
+324|Laufend {0}
+325|Erledigt {0}
+326|Keine laufenden Abrechnungen
+327|Diese Abrechnung als erledigt markieren
+328|Alle haben bezahlt. Sie können sie als erledigt markieren.
+329|Erledigte Abrechnungen wandern auf der Startseite zu „Erledigt“.
+330|Diese Abrechnung ist erledigt
+331|Wieder als laufend setzen
+332|Als erledigt markiert
+333|Wieder als laufend gesetzt
+334|Einige Überweisungen sind nicht als gesendet markiert. Trotzdem abschließen?
+335|Erledigt am {0}`,
 howto:`
     <li><b>Event erstellen</b>: Name, Abrechnungswährung und Mitglieder eingeben.</li>
     <li><b>Zahlung hinzufügen</b>: Betrag und Zahlende eingeben und dann per Gewichten, Prozenten oder Beträgen aufteilen. Bei Fremdwährungen einfach die Währung wählen – die Umrechnung erfolgt automatisch.</li>

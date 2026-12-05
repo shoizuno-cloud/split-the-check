@@ -317,7 +317,19 @@ tr:`0|Akun saya
 320|Tandai sudah dikirim
 321|Tersalin
 322|Hapus pembayaran ini?
-323|{0} → {1}`,
+323|{0} → {1}
+324|Berjalan {0}
+325|Selesai {0}
+326|Tidak ada tagihan berjalan
+327|Tandai tagihan ini selesai
+328|Semua sudah membayar. Anda bisa menandainya selesai.
+329|Tagihan selesai dipindahkan ke “Selesai” di layar utama.
+330|Tagihan ini sudah selesai
+331|Kembalikan ke berjalan
+332|Ditandai selesai
+333|Dikembalikan ke berjalan
+334|Masih ada transfer yang belum ditandai terkirim. Tetap selesaikan?
+335|Selesai pada {0}`,
 howto:`
     <li><b>Buat acara</b>: masukkan nama, mata uang penyelesaian, dan anggota.</li>
     <li><b>Tambah pembayaran</b>: masukkan jumlah dan siapa yang membayar, lalu bagi dengan bobot, persen, atau jumlah. Untuk mata uang asing, cukup pilih mata uangnya dan konversi dilakukan otomatis.</li>

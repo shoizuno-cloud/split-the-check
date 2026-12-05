@@ -317,7 +317,19 @@ tr:`0|Tài khoản của tôi
 320|Đánh dấu đã gửi
 321|Đã sao chép
 322|Xóa khoản thanh toán này?
-323|{0} → {1}`,
+323|{0} → {1}
+324|Đang diễn ra {0}
+325|Đã xong {0}
+326|Không có khoản chia nào đang diễn ra
+327|Đánh dấu khoản chia này là đã xong
+328|Mọi người đã trả. Bạn có thể đánh dấu là đã xong.
+329|Khoản chia đã xong sẽ chuyển sang mục “Đã xong” ở màn hình chính.
+330|Khoản chia này đã xong
+331|Chuyển lại thành đang diễn ra
+332|Đã đánh dấu là xong
+333|Đã chuyển lại
+334|Còn khoản chưa đánh dấu đã gửi. Vẫn đánh dấu là xong?
+335|Xong ngày {0}`,
 howto:`
     <li><b>Tạo sự kiện</b>: nhập tên, tiền tệ thanh toán và các thành viên.</li>
     <li><b>Thêm khoản thanh toán</b>: nhập số tiền và người trả, rồi chia theo trọng số, phần trăm hoặc số tiền. Với ngoại tệ, chỉ cần chọn tiền tệ và ứng dụng sẽ tự quy đổi.</li>

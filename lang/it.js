@@ -317,7 +317,19 @@ tr:`0|I miei conti
 320|Segna come inviato
 321|Copiato
 322|Eliminare questo pagamento?
-323|{0} → {1}`,
+323|{0} → {1}
+324|In corso {0}
+325|Completati {0}
+326|Nessun conto in corso
+327|Segna questo conto come completato
+328|Tutti hanno pagato. Puoi segnarlo come completato.
+329|I conti completati passano in «Completati» nella Home.
+330|Questo conto è completato
+331|Riporta in corso
+332|Segnato come completato
+333|Riportato in corso
+334|Alcuni bonifici non sono segnati come inviati. Completare comunque?
+335|Completato il {0}`,
 howto:`
     <li><b>Crea un evento</b>: inserisci un nome, la valuta di saldo e i membri.</li>
     <li><b>Aggiungi un pagamento</b>: inserisci l’importo e chi ha pagato, poi dividilo con pesi, percentuali o importi. Per una valuta estera basta sceglierla e la conversione è automatica.</li>

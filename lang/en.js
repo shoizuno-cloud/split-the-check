@@ -1,6 +1,18 @@
 /* English */
 window.__L={
 ui:{
+'進行中 {0}':'Ongoing {0}',
+'完了 {0}':'Done {0}',
+'進行中の会計はありません':'No ongoing bills',
+'この会計を完了にする':'Mark this bill as done',
+'全員の送金が済みました。完了にできます。':'Everyone has paid. You can mark it as done.',
+'完了にした会計は、ホームの「完了」に移ります。':'Done bills move to “Done” on the home screen.',
+'この会計は完了しています':'This bill is done',
+'進行中に戻す':'Move back to ongoing',
+'完了にしました':'Marked as done',
+'進行中に戻しました':'Moved back to ongoing',
+'まだ送金済みでない精算があります。完了にしますか？':'Some transfers are not marked as sent. Mark as done anyway?',
+'完了日 {0}':'Done on {0}',
 'マイ口座':'My accounts',
 'マイ口座から追加':'Add from my accounts',
 '一度登録した口座を、ほかのイベントでも使えます。':'Accounts you saved once can be reused in other events.',

@@ -317,7 +317,19 @@ tr:`0|Mis cuentas
 320|Marcar como enviado
 321|Copiado
 322|¿Eliminar este pago?
-323|{0} → {1}`,
+323|{0} → {1}
+324|En curso {0}
+325|Terminadas {0}
+326|No hay cuentas en curso
+327|Marcar esta cuenta como terminada
+328|Todos han pagado. Puedes marcarla como terminada.
+329|Las cuentas terminadas pasan a «Terminadas» en el inicio.
+330|Esta cuenta está terminada
+331|Volver a en curso
+332|Marcada como terminada
+333|Devuelta a en curso
+334|Hay transferencias sin marcar como enviadas. ¿Terminar de todos modos?
+335|Terminada el {0}`,
 howto:`
     <li><b>Crea un evento</b>: introduce un nombre, la divisa de liquidación y los miembros.</li>
     <li><b>Añade un pago</b>: introduce el importe y quién pagó, y divídelo con pesos, porcentajes o importes. En otra divisa, elígela y se convierte automáticamente.</li>

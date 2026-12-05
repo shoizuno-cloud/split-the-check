@@ -16,6 +16,18 @@
 <meta name="color-scheme" content="light dark">
 <title>Let's split</title>
 <meta name="description" content="傾斜・為替・レシート読み取りに対応した割り勘アプリ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Let's split">
+<meta property="og:title" content="Let's split — 傾斜・為替・レシートで割り勘をスマートに">
+<meta property="og:description" content="倍率・割合・金額指定の割り勘、世界の通貨、レシート読み取り、QRで共有。13言語・無料。">
+<meta property="og:url" content="https://shoizuno-cloud.github.io/split-the-check/">
+<meta property="og:image" content="https://shoizuno-cloud.github.io/split-the-check/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Let's split">
+<meta name="twitter:description" content="Split bills with weights, live FX and receipt scanning. 13 languages, free.">
+<meta name="twitter:image" content="https://shoizuno-cloud.github.io/split-the-check/icons/og.png">
 <style>
 /* ===== Design tokens =====
    色・フォーカス・タップ領域・文字サイズ: デジタル庁デザインシステム
@@ -376,7 +388,7 @@ function applyS(){const r=document.documentElement;S.theme==='system'?r.removeAt
 const setS=(k,v)=>{S[k]=v;store.set('wakekko.settings',S);applyS()};
 applyS();
 const CONTACT='dev-jp@outlook.jp';
-const APP_VERSION='1.6 (2026-10-28)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
+const APP_VERSION='1.7 (2026-11-22)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
 /* 外から入ってくるデータ(バックアップ・共有リンク)は、形を確かめてから使う */
 function normEvent(e){
   if(e&&Array.isArray(e.members))e.members.forEach(m=>{

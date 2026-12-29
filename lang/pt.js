@@ -350,7 +350,17 @@ tr:`0|Minhas contas
 353|Sem cadastro, direto no navegador.
 354|Escaneie um recibo e atribua cada item
 355|Defina uma parte diferente para cada pessoa
-356|Compartilhe o evento por link ou QR code`,
+356|Compartilhe o evento por link ou QR code
+357|Já tem outro programa?
+358|Comece já o próximo evento com os mesmos nomes.
+359|Novo evento, mesmo grupo
+360|Contar a um amigo
+361|Evento concluído. Bom trabalho!
+362|Compartilhar o Let's split
+363|Envia só um link do app, nada dos seus eventos
+364|Enviar
+365|Mensagem e link copiados
+366|Uso o Let's split para dividir os gastos de viagens e jantares. Mesmo com moedas diferentes, ele mostra quem deve quanto a quem.`,
 howto:`
     <li><b>Crie um evento</b>: digite um nome, a moeda do acerto e os membros.</li>
     <li><b>Adicione um pagamento</b>: digite o valor e quem pagou e divida com pesos, porcentagens ou valores. Para outra moeda, basta escolhê-la e a conversão é automática.</li>

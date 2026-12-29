@@ -350,7 +350,17 @@ tr:`0|I miei conti
 353|Senza registrazione, direttamente nel browser.
 354|Scansiona uno scontrino e assegna ogni voce
 355|Imposta una quota diversa per ogni persona
-356|Condividi l’evento con un link o un codice QR`,
+356|Condividi l’evento con un link o un codice QR
+357|C'è già un altro programma?
+358|Inizia subito il prossimo evento con gli stessi nomi.
+359|Nuovo evento, stesso gruppo
+360|Dillo a un amico
+361|Evento concluso. Ottimo lavoro!
+362|Condividi Let's split
+363|Invia solo un link all'app, niente dei tuoi eventi
+364|Invia
+365|Messaggio e link copiati
+366|Uso Let's split per dividere le spese di viaggi e cene. Anche con valute diverse, mostra chi deve quanto a chi.`,
 howto:`
     <li><b>Crea un evento</b>: inserisci un nome, la valuta di saldo e i membri.</li>
     <li><b>Aggiungi un pagamento</b>: inserisci l’importo e chi ha pagato, poi dividilo con pesi, percentuali o importi. Per una valuta estera basta sceglierla e la conversione è automatica.</li>

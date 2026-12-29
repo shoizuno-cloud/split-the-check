@@ -350,7 +350,17 @@ tr:`0|Mes comptes
 353|Sans inscription, directement dans le navigateur.
 354|Scannez un ticket et attribuez chaque article
 355|Définissez une part différente pour chacun
-356|Partagez l’événement par lien ou QR code`,
+356|Partagez l’événement par lien ou QR code
+357|Une autre sortie en vue ?
+358|Créez tout de suite le prochain événement avec les mêmes noms.
+359|Nouvel événement, même groupe
+360|En parler à un ami
+361|C'est terminé, bravo !
+362|Partager Let's split
+363|Envoie seulement un lien vers l'app, rien de vos événements
+364|Envoyer
+365|Message et lien copiés
+366|J'utilise Let's split pour partager les frais de voyages et de repas. Même avec des devises différentes, on voit qui doit combien à qui.`,
 howto:`
     <li><b>Créez un événement</b> : saisissez un nom, la devise de règlement et les membres.</li>
     <li><b>Ajoutez un paiement</b> : saisissez le montant et qui a payé, puis répartissez-le avec des coefficients, des pourcentages ou des montants. Pour une devise étrangère, choisissez-la et la conversion est automatique.</li>

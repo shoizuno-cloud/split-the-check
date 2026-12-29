@@ -357,7 +357,17 @@ ui:{
 '登録不要・ブラウザですぐ使えます':'No sign-up. Works in your browser.',
 'レシートを読み取り、品目ごとに割り当て':'Scan a receipt and assign each item',
 '負担の割合を人ごとに変えられる':'Set a different share for each person',
-'リンクやQRコードでイベントを共有':'Share the event by link or QR code'
+'リンクやQRコードでイベントを共有':'Share the event by link or QR code',
+'次の割り勘も、ここで':'Got another one coming up?',
+'メンバーの名前を引き継いで、次の割り勘をすぐに始められます。':'Start your next event right away with the same names.',
+'同じメンバーで次を作る':'New event, same people',
+'友だちに教える':'Tell a friend',
+'精算おつかれさまでした':'All wrapped up. Nice work!',
+'Let\'s split を紹介':'Share Let\'s split',
+'アプリのリンクだけを送ります。イベントの内容は含まれません':'Sends only a link to the app, nothing from your events',
+'送る':'Send',
+'紹介文とリンクをコピーしました':'Message and link copied',
+'旅行や食事の割り勘に、Let\'s split を使っています。通貨が違っても、誰が誰にいくら払うかが分かります。':'I use Let\'s split to share costs on trips and dinners. Even with different currencies, it shows who owes whom and how much.'
 },
 howto:`
     <li><b>Create an event</b>: enter a name, the settlement currency and the members.</li>

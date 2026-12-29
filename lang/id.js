@@ -350,7 +350,17 @@ tr:`0|Akun saya
 353|Tanpa daftar, langsung di browser.
 354|Pindai struk dan bagi per item
 355|Atur porsi yang berbeda untuk tiap orang
-356|Bagikan acara lewat tautan atau kode QR`,
+356|Bagikan acara lewat tautan atau kode QR
+357|Ada acara lagi?
+358|Langsung mulai acara berikutnya dengan nama yang sama.
+359|Acara baru, anggota sama
+360|Beri tahu teman
+361|Sudah selesai. Kerja bagus!
+362|Bagikan Let's split
+363|Hanya mengirim tautan aplikasi, tanpa isi acara Anda
+364|Kirim
+365|Pesan dan tautan disalin
+366|Saya pakai Let's split untuk membagi biaya perjalanan dan makan. Walau mata uangnya berbeda, terlihat siapa harus membayar siapa dan berapa.`,
 howto:`
     <li><b>Buat acara</b>: masukkan nama, mata uang penyelesaian, dan anggota.</li>
     <li><b>Tambah pembayaran</b>: masukkan jumlah dan siapa yang membayar, lalu bagi dengan bobot, persen, atau jumlah. Untuk mata uang asing, cukup pilih mata uangnya dan konversi dilakukan otomatis.</li>

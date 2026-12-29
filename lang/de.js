@@ -342,7 +342,15 @@ tr:`0|Meine Konten
 345|Mehr erfahren
 346|Let's split unterstützen
 347|Eigenes Event erstellen
-348|Erstelle eines für deine nächste Reise oder dein nächstes Essen.`,
+348|Erstelle eines für deine nächste Reise oder dein nächstes Essen.
+349|Gruppenkosten teilen, auch in verschiedenen Währungen
+350|Trag ein, wer was bezahlt hat, und sieh, wer wem wie viel schuldet.
+351|Beispiel
+352|{0} hat bezahlt
+353|Ohne Anmeldung, direkt im Browser.
+354|Beleg scannen und Artikel zuordnen
+355|Für jede Person einen anderen Anteil festlegen
+356|Event per Link oder QR-Code teilen`,
 howto:`
     <li><b>Event erstellen</b>: Name, Abrechnungswährung und Mitglieder eingeben.</li>
     <li><b>Zahlung hinzufügen</b>: Betrag und Zahlende eingeben und dann per Gewichten, Prozenten oder Beträgen aufteilen. Bei Fremdwährungen einfach die Währung wählen – die Umrechnung erfolgt automatisch.</li>

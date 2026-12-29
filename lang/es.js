@@ -342,7 +342,15 @@ tr:`0|Mis cuentas
 345|Ver más
 346|Apoyar a Let's split
 347|Crear tu propio evento
-348|Crea uno para tu próximo viaje o cena.`,
+348|Crea uno para tu próximo viaje o cena.
+349|Divide los gastos del grupo, incluso en distintas monedas
+350|Añade lo que pagó cada uno y mira quién debe cuánto a quién.
+351|Ejemplo
+352|Pagó {0}
+353|Sin registro, directamente en el navegador.
+354|Escanea un recibo y asigna cada artículo
+355|Define una parte distinta para cada persona
+356|Comparte el evento por enlace o código QR`,
 howto:`
     <li><b>Crea un evento</b>: introduce un nombre, la divisa de liquidación y los miembros.</li>
     <li><b>Añade un pago</b>: introduce el importe y quién pagó, y divídelo con pesos, porcentajes o importes. En otra divisa, elígela y se convierte automáticamente.</li>

@@ -360,7 +360,8 @@ tr:`0|Minhas contas
 363|Envia só um link do app, nada dos seus eventos
 364|Enviar
 365|Mensagem e link copiados
-366|Uso o Let's split para dividir os gastos de viagens e jantares. Mesmo com moedas diferentes, ele mostra quem deve quanto a quem.`,
+366|Uso o Let's split para dividir os gastos de viagens e jantares. Mesmo com moedas diferentes, ele mostra quem deve quanto a quem.
+367|Guias e perguntas frequentes (em inglês)`,
 howto:`
     <li><b>Crie um evento</b>: digite um nome, a moeda do acerto e os membros.</li>
     <li><b>Adicione um pagamento</b>: digite o valor e quem pagou e divida com pesos, porcentagens ou valores. Para outra moeda, basta escolhê-la e a conversão é automática.</li>

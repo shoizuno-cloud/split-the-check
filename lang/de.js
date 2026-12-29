@@ -360,7 +360,8 @@ tr:`0|Meine Konten
 363|Sendet nur einen Link zur App, nichts aus Ihren Events
 364|Senden
 365|Nachricht und Link kopiert
-366|Ich nutze Let's split, um Kosten bei Reisen und Essen zu teilen. Auch bei verschiedenen Währungen sieht man, wer wem wie viel schuldet.`,
+366|Ich nutze Let's split, um Kosten bei Reisen und Essen zu teilen. Auch bei verschiedenen Währungen sieht man, wer wem wie viel schuldet.
+367|Anleitungen und FAQ (auf Englisch)`,
 howto:`
     <li><b>Event erstellen</b>: Name, Abrechnungswährung und Mitglieder eingeben.</li>
     <li><b>Zahlung hinzufügen</b>: Betrag und Zahlende eingeben und dann per Gewichten, Prozenten oder Beträgen aufteilen. Bei Fremdwährungen einfach die Währung wählen – die Umrechnung erfolgt automatisch.</li>

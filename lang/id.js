@@ -360,7 +360,8 @@ tr:`0|Akun saya
 363|Hanya mengirim tautan aplikasi, tanpa isi acara Anda
 364|Kirim
 365|Pesan dan tautan disalin
-366|Saya pakai Let's split untuk membagi biaya perjalanan dan makan. Walau mata uangnya berbeda, terlihat siapa harus membayar siapa dan berapa.`,
+366|Saya pakai Let's split untuk membagi biaya perjalanan dan makan. Walau mata uangnya berbeda, terlihat siapa harus membayar siapa dan berapa.
+367|Panduan dan tanya jawab (bahasa Inggris)`,
 howto:`
     <li><b>Buat acara</b>: masukkan nama, mata uang penyelesaian, dan anggota.</li>
     <li><b>Tambah pembayaran</b>: masukkan jumlah dan siapa yang membayar, lalu bagi dengan bobot, persen, atau jumlah. Untuk mata uang asing, cukup pilih mata uangnya dan konversi dilakukan otomatis.</li>

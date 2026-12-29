@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
-<title>Let's split</title>
+<title>Let's split – split group bills in different currencies</title>
 <link rel="canonical" href="https://shoizuno-cloud.github.io/split-the-check/">
 <meta name="description" content="Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom. No sign-up.">
 <meta property="og:type" content="website">
@@ -29,6 +29,7 @@
 <meta name="twitter:title" content="Let's split">
 <meta name="twitter:description" content="Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom. No sign-up.">
 <meta name="twitter:image" content="https://shoizuno-cloud.github.io/split-the-check/icons/og-en.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Let's split", "url": "https://shoizuno-cloud.github.io/split-the-check/", "description": "Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "ja", "ko", "zh-Hans", "zh-Hant", "fr", "de", "es", "pt", "it", "th", "vi", "id"], "image": "https://shoizuno-cloud.github.io/split-the-check/icons/icon-512.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 <style>
 /* ===== Design tokens =====
    色・フォーカス・タップ領域・文字サイズ: デジタル庁デザインシステム
@@ -269,6 +270,7 @@ textarea.input{min-height:96px;resize:vertical;font-size:14px}
 </head>
 <body>
 <div class="shell" id="app"></div>
+<noscript><div class="shell"><main class="view"><h1>Let's split</h1><p>Split a trip or dinner in different currencies. Enter who paid for what, assign receipt items, set uneven shares, and see who pays whom. The app needs JavaScript.</p><p><a href="guide/">FAQ and guides</a></p></main></div></noscript>
 <input type="file" id="file-cam" accept="image/*" capture="environment" hidden>
 <input type="file" id="file-pick" accept="image/*" hidden>
 <input type="file" id="file-qr" accept="image/*" hidden>
@@ -440,7 +442,7 @@ const saveS=()=>{const {defCur,...o}=S;store.set('wakekko.settings',curChosen?S:
 const setS=(k,v)=>{if(k==='defCur')curChosen=true;S[k]=v;saveS();applyS()};
 applyS();
 const CONTACT='dev-jp@outlook.jp';
-const APP_VERSION='1.13 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
+const APP_VERSION='1.14 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
 /* 外から入ってくるデータ(バックアップ・共有リンク)は、形を確かめてから使う */
 function normEvent(e){
   if(e&&e.closedAt!==undefined&&!Number.isFinite(e.closedAt))delete e.closedAt;
@@ -588,7 +590,7 @@ const go=h=>{location.hash=h};
 window.addEventListener('hashchange',render);
 
 /* ================= 画面 ================= */
-const app=$('#app');
+const app=$('#app'), SITE_TITLE=document.title; /* 検索結果に出る題名。英語のホームだけで使う */
 function header(title,{back,actions=''}={}){
   return `<header class="topbar">${back?`<a class="icon-btn" href="${back}" aria-label="戻る">${icon('chevron-left')}</a>`:'<span style="width:48px"></span>'}<h1>${esc(title)}</h1><div class="actions">${actions||'<span style="width:48px"></span>'}</div></header>`;
 }
@@ -596,7 +598,7 @@ function render(){
   R=parseRoute();
   const key=JSON.stringify(R); const same=key===lastKey; lastKey=key;
   const y=scrollY; closeSheet();
-  document.title="Let's split";
+  document.title=R.v==='home'&&LANG==='en'?SITE_TITLE:"Let's split";
   if(R.v==='import'){importShared(R.data);return}
   if(R.v!=='edit')D=null;
   let html='';
@@ -632,7 +634,7 @@ function viewIntro(){
     <div class="res"><div class="cap">精算</div>${owes('Ana','Mia',m(31,'EUR'))}${owes('Ana','Leo',m(7,'EUR'))}</div></figure>
   <button class="btn block" data-act="ev-new">${icon('plus')}イベントを作る</button><p class="note">登録不要・ブラウザですぐ使えます</p>
   <ul class="feats"><li>${icon('receipt-text')}<span>レシートを読み取り、品目ごとに割り当て</span></li><li>${icon('sliders-horizontal')}<span>負担の割合を人ごとに変えられる</span></li><li>${icon('share-2')}<span>リンクやQRコードでイベントを共有</span></li></ul>
-  ${installCard()}</main>`;
+  ${installCard()}<p class="note"><a href="guide/" hreflang="en">使い方とよくある質問(英語)</a></p></main>`;
 }
 function viewHome(){
   if(!db.events.length)return viewIntro();

@@ -360,7 +360,8 @@ tr:`0|Mes comptes
 363|Envoie seulement un lien vers l'app, rien de vos événements
 364|Envoyer
 365|Message et lien copiés
-366|J'utilise Let's split pour partager les frais de voyages et de repas. Même avec des devises différentes, on voit qui doit combien à qui.`,
+366|J'utilise Let's split pour partager les frais de voyages et de repas. Même avec des devises différentes, on voit qui doit combien à qui.
+367|Guides et FAQ (en anglais)`,
 howto:`
     <li><b>Créez un événement</b> : saisissez un nom, la devise de règlement et les membres.</li>
     <li><b>Ajoutez un paiement</b> : saisissez le montant et qui a payé, puis répartissez-le avec des coefficients, des pourcentages ou des montants. Pour une devise étrangère, choisissez-la et la conversion est automatique.</li>

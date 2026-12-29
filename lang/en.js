@@ -367,7 +367,8 @@ ui:{
 'アプリのリンクだけを送ります。イベントの内容は含まれません':'Sends only a link to the app, nothing from your events',
 '送る':'Send',
 '紹介文とリンクをコピーしました':'Message and link copied',
-'旅行や食事の割り勘に、Let\'s split を使っています。通貨が違っても、誰が誰にいくら払うかが分かります。':'I use Let\'s split to share costs on trips and dinners. Even with different currencies, it shows who owes whom and how much.'
+'旅行や食事の割り勘に、Let\'s split を使っています。通貨が違っても、誰が誰にいくら払うかが分かります。':'I use Let\'s split to share costs on trips and dinners. Even with different currencies, it shows who owes whom and how much.',
+'使い方とよくある質問(英語)':'Guides and FAQ'
 },
 howto:`
     <li><b>Create an event</b>: enter a name, the settlement currency and the members.</li>

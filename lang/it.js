@@ -360,7 +360,8 @@ tr:`0|I miei conti
 363|Invia solo un link all'app, niente dei tuoi eventi
 364|Invia
 365|Messaggio e link copiati
-366|Uso Let's split per dividere le spese di viaggi e cene. Anche con valute diverse, mostra chi deve quanto a chi.`,
+366|Uso Let's split per dividere le spese di viaggi e cene. Anche con valute diverse, mostra chi deve quanto a chi.
+367|Guide e domande frequenti (in inglese)`,
 howto:`
     <li><b>Crea un evento</b>: inserisci un nome, la valuta di saldo e i membri.</li>
     <li><b>Aggiungi un pagamento</b>: inserisci l’importo e chi ha pagato, poi dividilo con pesi, percentuali o importi. Per una valuta estera basta sceglierla e la conversione è automatica.</li>

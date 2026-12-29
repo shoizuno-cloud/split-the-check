@@ -413,12 +413,32 @@ const ocrLangs=()=>{const o=S.ocr&&S.ocr!=='auto'?S.ocr:({ja:'jpn',en:'eng',ko:'
 /* ================= データ ================= */
 let db=store.get('wakekko.v1',{events:[]});
 const save=()=>store.set('wakekko.v1',db);
-let S=Object.assign({theme:'system',big:false,defCur:'JPY',autoRates:true,lang:'auto',ocr:'auto'},store.get('wakekko.settings',{}));
+/* 通貨の初期値は、端末のタイムゾーンから決める(送信はしない)。留学や旅行中は、端末の言語より「今いる場所」のほうが合うため。
+   Europe は例外以外をユーロとする。分からないときは、日本語なら円、それ以外は米ドル */
+const ZONE_CUR={
+  'Europe/':{GBP:'London Jersey Guernsey Isle_of_Man Belfast',GIP:'Gibraltar',CHF:'Zurich Vaduz',SEK:'Stockholm',DKK:'Copenhagen',NOK:'Oslo',PLN:'Warsaw',CZK:'Prague',HUF:'Budapest',RON:'Bucharest',RSD:'Belgrade',BAM:'Sarajevo',MKD:'Skopje',ALL:'Tirane',MDL:'Chisinau Tiraspol',UAH:'Kyiv Kiev Uzhgorod Zaporozhye',BYN:'Minsk',TRY:'Istanbul',RUB:'Moscow Kaliningrad Samara Saratov Volgograd Kirov Astrakhan Ulyanovsk Simferopol'},
+  'Asia/':{JPY:'Tokyo',KRW:'Seoul',CNY:'Shanghai Urumqi Chongqing Harbin',TWD:'Taipei',HKD:'Hong_Kong',MOP:'Macau',SGD:'Singapore',THB:'Bangkok',VND:'Ho_Chi_Minh Saigon',MYR:'Kuala_Lumpur Kuching',PHP:'Manila',IDR:'Jakarta Makassar Jayapura Pontianak',INR:'Kolkata Calcutta',PKR:'Karachi',BDT:'Dhaka',LKR:'Colombo',NPR:'Kathmandu Katmandu',AED:'Dubai',SAR:'Riyadh',QAR:'Qatar',ILS:'Jerusalem Tel_Aviv',TRY:'Istanbul',EUR:'Nicosia Famagusta'},
+  'Australia/':{AUD:'Sydney Melbourne Brisbane Perth Adelaide Hobart Darwin Lindeman Broken_Hill Eucla Lord_Howe'},
+  'Pacific/':{NZD:'Auckland Chatham',USD:'Honolulu Guam'},
+  'Atlantic/':{EUR:'Canary Madeira Azores',ISK:'Reykjavik',DKK:'Faroe Faeroe'},
+  'Africa/':{EUR:'Ceuta',EGP:'Cairo',ZAR:'Johannesburg',NGN:'Lagos',KES:'Nairobi',MAD:'Casablanca'},
+  'America/':{CAD:'Toronto Montreal Vancouver Edmonton Winnipeg Halifax Regina St_Johns Moncton Calgary Whitehorse',MXN:'Mexico_City Cancun Monterrey Tijuana Merida Chihuahua Hermosillo Mazatlan',BRL:'Sao_Paulo Fortaleza Recife Bahia Manaus Belem Cuiaba Campo_Grande Maceio Porto_Velho',ARS:'Argentina/Buenos_Aires Buenos_Aires Argentina/Cordoba Cordoba',CLP:'Santiago',COP:'Bogota',PEN:'Lima'}};
+function localCur(){
+  let z=''; try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
+  const area=z.slice(0,z.indexOf('/')+1), city=z.slice(area.length);
+  for(const [c,cs] of Object.entries(ZONE_CUR[area]||{}))if(cs.split(' ').includes(city))return c;
+  if(area==='Europe/')return 'EUR';
+  return pickLang()==='ja'&&!area.startsWith('America')?'JPY':'USD';
+}
+let S=Object.assign({theme:'system',big:false,defCur:localCur(),autoRates:true,lang:'auto',ocr:'auto'},store.get('wakekko.settings',{}));
 function applyS(){const r=document.documentElement;S.theme==='system'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',S.theme);r.classList.toggle('big',!!S.big)}
-const setS=(k,v)=>{S[k]=v;store.set('wakekko.settings',S);applyS()};
+/* 通貨は、本人が選んだときだけ保存する(ほかの設定を変えても、自動の初期値を固定しない) */
+let curChosen=!!store.get('wakekko.settings',{}).defCur;
+const saveS=()=>{const {defCur,...o}=S;store.set('wakekko.settings',curChosen?S:o)};
+const setS=(k,v)=>{if(k==='defCur')curChosen=true;S[k]=v;saveS();applyS()};
 applyS();
 const CONTACT='dev-jp@outlook.jp';
-const APP_VERSION='1.11 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
+const APP_VERSION='1.12 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
 /* 外から入ってくるデータ(バックアップ・共有リンク)は、形を確かめてから使う */
 function normEvent(e){
   if(e&&e.closedAt!==undefined&&!Number.isFinite(e.closedAt))delete e.closedAt;
@@ -648,7 +668,7 @@ function comboShow(kind){
 }
 function comboHide(){document.querySelectorAll('.combo-list').forEach(u=>u.hidden=true);document.querySelectorAll('[role=combobox]').forEach(i=>i.setAttribute('aria-expanded','false'))}
 function curOptions(sel){
-  const list=[...new Set([...POPULAR,...(rates?Object.keys(rates.table).filter(c=>{try{digits(c);return true}catch{return false}}).sort():[])])];
+  const list=[...new Set([...POPULAR,sel,...(rates?Object.keys(rates.table).filter(c=>{try{digits(c);return true}catch{return false}}).sort():[])])];
   return list.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${c} ${esc(curNames.of(c)||'')}</option>`).join('');
 }
 function openNewEvent(){
@@ -1241,7 +1261,7 @@ document.addEventListener('click',async e=>{
       if(j?.app!==BK_APP||!Array.isArray(j.db?.events))throw 0;
       j.db.events.forEach(normEvent); if(!j.db.events.every(validEvent))throw 0;
       db={events:j.db.events};save();
-      if(j.settings&&typeof j.settings==='object'){S=Object.assign(S,{theme:['system','light','dark'].includes(j.settings.theme)?j.settings.theme:'system',big:!!j.settings.big,autoRates:j.settings.autoRates!==false});store.set('wakekko.settings',S);applyS()}
+      if(j.settings&&typeof j.settings==='object'){S=Object.assign(S,{theme:['system','light','dark'].includes(j.settings.theme)?j.settings.theme:'system',big:!!j.settings.big,autoRates:j.settings.autoRates!==false});saveS();applyS()}
       if(j.profile&&Array.isArray(j.profile.accts)){PROF={accts:j.profile.accts.filter(x=>x&&typeof x==='object').slice(0,MAX_ACCTS)};saveProf()}
       closeSheet();render();toast('読み込みました');
     }catch{$('#bk-msg').textContent='読み込めませんでした。「書き出す」でコピーした内容を、そのまま貼り付けてください。'}break;}

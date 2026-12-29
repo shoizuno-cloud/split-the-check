@@ -340,7 +340,9 @@ tr:`0|Meine Konten
 343|Nichts davon
 344|Danke! Das hilft uns bei der weiteren Entwicklung.
 345|Mehr erfahren
-346|Let's split unterstützen`,
+346|Let's split unterstützen
+347|Eigenes Event erstellen
+348|Erstelle eines für deine nächste Reise oder dein nächstes Essen.`,
 howto:`
     <li><b>Event erstellen</b>: Name, Abrechnungswährung und Mitglieder eingeben.</li>
     <li><b>Zahlung hinzufügen</b>: Betrag und Zahlende eingeben und dann per Gewichten, Prozenten oder Beträgen aufteilen. Bei Fremdwährungen einfach die Währung wählen – die Umrechnung erfolgt automatisch.</li>

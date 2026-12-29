@@ -340,7 +340,9 @@ tr:`0|Minhas contas
 343|Nenhuma
 344|Obrigado! Isso nos ajuda a decidir o que desenvolver.
 345|Saiba mais
-346|Apoiar o Let's split`,
+346|Apoiar o Let's split
+347|Criar seu próprio evento
+348|Crie um para sua próxima viagem ou jantar.`,
 howto:`
     <li><b>Crie um evento</b>: digite um nome, a moeda do acerto e os membros.</li>
     <li><b>Adicione um pagamento</b>: digite o valor e quem pagou e divida com pesos, porcentagens ou valores. Para outra moeda, basta escolhê-la e a conversão é automática.</li>

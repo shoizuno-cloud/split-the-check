@@ -340,7 +340,9 @@ tr:`0|Tài khoản của tôi
 343|Không cần cái nào
 344|Cảm ơn bạn! Điều này giúp chúng tôi quyết định phát triển gì tiếp.
 345|Xem thêm
-346|Ủng hộ Let's split`,
+346|Ủng hộ Let's split
+347|Tạo sự kiện của riêng bạn
+348|Tạo một sự kiện cho chuyến đi hoặc bữa ăn tiếp theo.`,
 howto:`
     <li><b>Tạo sự kiện</b>: nhập tên, tiền tệ thanh toán và các thành viên.</li>
     <li><b>Thêm khoản thanh toán</b>: nhập số tiền và người trả, rồi chia theo trọng số, phần trăm hoặc số tiền. Với ngoại tệ, chỉ cần chọn tiền tệ và ứng dụng sẽ tự quy đổi.</li>

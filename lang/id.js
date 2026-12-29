@@ -340,7 +340,9 @@ tr:`0|Akun saya
 343|Tidak ada
 344|Terima kasih! Ini membantu kami memutuskan apa yang dibuat selanjutnya.
 345|Lihat detail
-346|Dukung Let's split`,
+346|Dukung Let's split
+347|Buat acara Anda sendiri
+348|Buat satu untuk perjalanan atau makan bersama berikutnya.`,
 howto:`
     <li><b>Buat acara</b>: masukkan nama, mata uang penyelesaian, dan anggota.</li>
     <li><b>Tambah pembayaran</b>: masukkan jumlah dan siapa yang membayar, lalu bagi dengan bobot, persen, atau jumlah. Untuk mata uang asing, cukup pilih mata uangnya dan konversi dilakukan otomatis.</li>

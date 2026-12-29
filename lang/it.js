@@ -340,7 +340,9 @@ tr:`0|I miei conti
 343|Nessuna
 344|Grazie! Ci aiuta a decidere cosa sviluppare.
 345|Scopri di più
-346|Sostieni Let's split`,
+346|Sostieni Let's split
+347|Crea il tuo evento
+348|Creane uno per il tuo prossimo viaggio o la prossima cena.`,
 howto:`
     <li><b>Crea un evento</b>: inserisci un nome, la valuta di saldo e i membri.</li>
     <li><b>Aggiungi un pagamento</b>: inserisci l’importo e chi ha pagato, poi dividilo con pesi, percentuali o importi. Per una valuta estera basta sceglierla e la conversione è automatica.</li>

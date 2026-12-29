@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,24 +10,25 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="割り勘">
+<meta name="apple-mobile-web-app-title" content="Let's split">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <title>Let's split</title>
-<meta name="description" content="傾斜・為替・レシート読み取りに対応した割り勘アプリ">
+<link rel="canonical" href="https://shoizuno-cloud.github.io/split-the-check/">
+<meta name="description" content="Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom. No sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Let's split">
-<meta property="og:title" content="Let's split — 傾斜・為替・レシートで割り勘をスマートに">
-<meta property="og:description" content="倍率・割合・金額指定の割り勘、世界の通貨、レシート読み取り、QRで共有。13言語・無料。">
+<meta property="og:title" content="Let's split — split group costs across currencies">
+<meta property="og:description" content="Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom. No sign-up.">
 <meta property="og:url" content="https://shoizuno-cloud.github.io/split-the-check/">
-<meta property="og:image" content="https://shoizuno-cloud.github.io/split-the-check/icons/og.png">
+<meta property="og:image" content="https://shoizuno-cloud.github.io/split-the-check/icons/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Let's split">
-<meta name="twitter:description" content="Split bills with weights, live FX and receipt scanning. 13 languages, free.">
-<meta name="twitter:image" content="https://shoizuno-cloud.github.io/split-the-check/icons/og.png">
+<meta name="twitter:description" content="Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom. No sign-up.">
+<meta name="twitter:image" content="https://shoizuno-cloud.github.io/split-the-check/icons/og-en.png">
 <style>
 /* ===== Design tokens =====
    色・フォーカス・タップ領域・文字サイズ: デジタル庁デザインシステム
@@ -396,7 +397,7 @@ function applyS(){const r=document.documentElement;S.theme==='system'?r.removeAt
 const setS=(k,v)=>{S[k]=v;store.set('wakekko.settings',S);applyS()};
 applyS();
 const CONTACT='dev-jp@outlook.jp';
-const APP_VERSION='1.9 (2026-12-20)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
+const APP_VERSION='1.10 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
 /* 外から入ってくるデータ(バックアップ・共有リンク)は、形を確かめてから使う */
 function normEvent(e){
   if(e&&e.closedAt!==undefined&&!Number.isFinite(e.closedAt))delete e.closedAt;
@@ -709,15 +710,17 @@ function viewEvent(ev,tab){
   ${tab==='pay'&&ev.members.length>=2?`<a class="btn fab" href="#/e/${ev.id}/p/new">${icon('plus')}支払いを追加</a>`:''}
   <nav class="tabbar" aria-label="イベントメニュー">${tabs}</nav>`;
 }
+/* 共有で受け取ったイベントにだけ出す。この端末で一度でもイベントを作ったら出さない */
+const ownCard=ev=>ev.got&&!store.get('wakekko.firstEvent',0)?`<div class="card"><h3>自分のイベントも作る</h3><p class="sub" style="margin-bottom:8px">次の旅行や食事の割り勘に、自分のイベントを作れます。</p><button class="btn tonal sm" data-act="own-ev">${icon('plus')}イベントを作る</button></div>`:'';
 function tabPay(ev){
-  if(!ev.payments.length)return `<div class="empty">${icon('receipt-text')}<h3>支払いはまだありません</h3><p>立て替えた支払いを追加すると、ここに並びます。<br>レシートを撮って品目ごとに割り振ることもできます。</p></div>`;
+  if(!ev.payments.length)return `<div class="empty">${icon('receipt-text')}<h3>支払いはまだありません</h3><p>立て替えた支払いを追加すると、ここに並びます。<br>レシートを撮って品目ごとに割り振ることもできます。</p></div>${ownCard(ev)}`;
   const tot=ev.payments.reduce((a,p)=>a+calc(ev,p).totalMinor,0);
   const rows=ev.payments.slice().reverse().map(p=>{
     const c=calc(ev,p), foreign=p.cur!==ev.cur;
     const tags=[p.mode==='items'?`<span class="tag p">${icon('receipt-text')}品目別</span>`:(p.mode==='percent'?`<span class="tag p">${icon('percent')}割合</span>`:p.mode==='fixed'?`<span class="tag p">${icon('hand-coins')}金額指定</span>`:(new Set(p.parts.map(x=>x.w)).size>1?`<span class="tag p">${icon('scale')}傾斜あり</span>`:''))].join('');
     return `<a class="row-link" href="#/e/${ev.id}/p/${p.id}">${av(ev,p.payer)}<span class="grow"><span class="t">${esc(p.title||'支払い')}</span><br><span class="sub">${esc(mname(ev,p.payer))}が立替 ${tags}</span></span><span style="text-align:right"><span class="amount">${fmtMinor(c.totalMinor,ev.cur)}</span>${foreign?`<br><span class="sub">${fmt(p.amount,p.cur)}</span>`:''}</span></a>`;
   }).join('');
-  return `<div class="card"><div class="sub">合計</div><div class="amount" style="font-size:28px">${fmtMinor(tot,ev.cur)}</div><div class="sub">${ev.payments.length}件の支払い</div></div><div class="list">${rows}</div>`;
+  return `<div class="card"><div class="sub">合計</div><div class="amount" style="font-size:28px">${fmtMinor(tot,ev.cur)}</div><div class="sub">${ev.payments.length}件の支払い</div></div><div class="list">${rows}</div>${ownCard(ev)}`;
 }
 function tabMembers(ev){
   const used=id=>ev.payments.some(p=>p.payer===id||p.parts.some(x=>x.id===id)||p.items.some(i=>i.who.includes(id)));
@@ -784,6 +787,7 @@ function tabSettle(ev){
   <div class="card"><h3>メンバーごとの内訳</h3><div style="overflow-x:auto"><table class="t"><thead><tr><th>名前</th><th>立替</th><th>負担</th><th>差引</th></tr></thead><tbody>${rows}</tbody></table></div><p class="sub" style="margin-top:8px">差引がプラスなら受け取り、マイナスなら支払いです。</p></div>
   ${foreign.length?`<div class="card"><h3>為替レート</h3><div class="rate-chip">${icon('globe')}<span>${esc(rateStamp())}</span><button class="btn text sm" data-act="rates-refresh">${icon('refresh-cw')}更新</button></div>
   <p class="sub" style="margin:8px 0">外貨の支払い${foreign.length}件は、入力した時点のレートで換算して固定しています。</p><button class="btn tonal sm" data-act="rates-apply">${icon('refresh-cw')}最新レートで再計算する</button></div>`:''}
+  ${ownCard(ev)}
   ${closeCard}
   ${acctCard}
   ${passCard}
@@ -1047,7 +1051,7 @@ const b64uToBytes=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/'))
 let shareSeq=0;
 /* 共有用の内容。compression が使える端末では deflate で縮めて QR に収まりやすくする */
 async function shareUrl(ev,withPay){
-  const o=JSON.parse(JSON.stringify(ev)); delete o.done; delete o.me; delete o.closedAt;
+  const o=JSON.parse(JSON.stringify(ev)); delete o.done; delete o.me; delete o.closedAt; delete o.got;
   if(!withPay)o.members.forEach(m=>delete m.accts);
   const base=location.origin+location.pathname;
   if(window.CompressionStream){
@@ -1216,6 +1220,7 @@ document.addEventListener('click',async e=>{
   case 'install':if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;render()}break;
   case 'install-x':store.set('wakekko.noinstall',true);render();break;
   case 'ev-new':openNewEvent();break;
+  case 'own-ev':trackFeature('own_event');openNewEvent();break;
   case 'ne-addrow':$('#ne-members').insertAdjacentHTML('beforeend',memberInput());$('#ne-members').lastElementChild.focus();break;
   case 'ne-submit':{
     const name=$('#ne-name').value.trim(), names=[...document.querySelectorAll('.ne-m')].map(x=>x.value.trim()).filter(Boolean);
@@ -1313,12 +1318,12 @@ document.addEventListener('click',async e=>{
       const old=db.events.find(x=>x.id===n.id);
       if(old){
         n.members.forEach(m=>{const om=old.members.find(x=>x.id===m.id); if(om?.accts&&!m.accts)m.accts=om.accts});
-        n.done=old.done; if(JSON.stringify(n.payments)===JSON.stringify(old.payments))n.closedAt=old.closedAt; n.me=window._impMe||old.me; db.events[db.events.indexOf(old)]=n; nid=n.id;
+        n.done=old.done; if(JSON.stringify(n.payments)===JSON.stringify(old.payments))n.closedAt=old.closedAt; n.me=window._impMe||old.me; n.got=old.got; db.events[db.events.indexOf(old)]=n; nid=n.id;
       }
     }
     if(!nid){
       if(mode==='copy'||db.events.some(x=>x.id===n.id)||!n.id)n.id=uid();
-      n.me=window._impMe||undefined; db.events.unshift(n); nid=n.id;
+      n.me=window._impMe||undefined; n.got=1; db.events.unshift(n); nid=n.id;
     }
     const ap=applyProfileToMe(n); save(); closeSheet(); toast(ap?'マイ口座を「あなた」に反映しました':mode==='update'?'更新しました':'追加しました'); go(`/e/${nid}/pay`); break;}
   /* editor */

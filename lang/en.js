@@ -336,7 +336,18 @@ ui:{
 '送金済みにする':'Mark as sent',
 'コピーしました':'Copied',
 'この支払いを削除しますか？':'Delete this payment?',
-'{0} → {1}さん':'{0} → {1}'
+'{0} → {1}さん':'{0} → {1}',
+'Trip Pass(準備中)':'Trip Pass (coming soon)',
+'旅行1回分の便利機能をまとめた有料オプションを準備しています。基本機能はこれからも無料です。':'We’re preparing a paid add-on that bundles handy features for one trip. The core features stay free.',
+'予定価格: 1回の旅行・イベントにつき {0}':'Planned price: {0} per trip or event',
+'いちばん欲しいものを1つ選んでください':'Pick the one you’d want most',
+'精算書をPDF・画像で保存':'Save the settlement as a PDF or image',
+'支出のカテゴリ別まとめ':'Spending summary by category',
+'イベントのテーマ・カバー写真':'Event themes and cover photos',
+'どれもいらない':'None of these',
+'ありがとうございます。今後の開発の参考にします。':'Thank you! This helps us decide what to build next.',
+'くわしく見る':'Learn more',
+'Let\'s splitを応援する':'Support Let\'s split'
 },
 howto:`
     <li><b>Create an event</b>: enter a name, the settlement currency and the members.</li>
@@ -344,11 +355,11 @@ howto:`
     <li><b>Split by receipt</b>: choose “By item”, scan the receipt and tap who ordered each item.</li>
     <li><b>Settle up</b>: see who pays whom, tap a row to copy payout details, and mark it as sent once paid.</li>`,
 docs:C=>({
-privacy:{title:'Privacy Policy',body:`<p class="meta">Last updated: November 3, 2026</p>
+privacy:{title:'Privacy Policy',body:`<p class="meta">Last updated: December 20, 2026</p>
 <p>“Let's split” (the “Service”) is built to collect as little of your information as possible.</p>
 <h3>What the operator does not collect</h3><p>No sign-up is required, and we do not ask for your name or email. We use no ads or cookies; see “External communication” below for how usage is counted. There is no operator server, so nothing you enter ever reaches the operator.</p>
-<h3>What is saved in your browser</h3><ul><li>Event names, member names, payment details and amounts</li><li>Payout details you register (bank accounts, payment service IDs, notes)</li><li>A marker that remembers a usage count was sent (with no content)</li><li>Settings (theme, text size, default currency, etc.)</li><li>An app cache for faster loading</li></ul><p>These stay only in your device's browser and are not encrypted. If you share your device with others, please avoid registering payout details. You can erase everything at any time with “Delete all data” in Settings.</p>
-<h3>External communication</h3><ul><li><b>Usage counts</b>: to understand how the app is used, it sends PostHog (EU region) the fact that the app was opened and that an event was created for the first time on this device. It uses no cookies for this; to remember “first time on this device” it saves a single marker in your browser (with no content). It sends nothing that identifies you. Only ordinary connection information (such as your IP address) is sent, and it is hashed on the server. Event names, member names, amounts and the contents of share links are never sent. Your browser's Do Not Track setting is respected.</li><li><b>Exchange rates</b>: to convert foreign currencies, the app asks ExchangeRate-API (open.er-api.com) or Frankfurter for currency rates. Only ordinary connection information (such as your IP address) is sent — never amounts or member names.</li><li><b>Libraries</b>: icons (Lucide), receipt scanning (Tesseract.js) and QR code creation/scanning (qrcode-generator, jsQR) are loaded from unpkg and jsDelivr. Language data for receipt scanning is downloaded from Tesseract's servers the first time you use scanning.</li><li><b>Hosting</b>: the Service is hosted on GitHub Pages, and GitHub may keep access logs.</li></ul>
+<h3>What is saved in your browser</h3><ul><li>Event names, member names, payment details and amounts</li><li>Payout details you register (bank accounts, payment service IDs, notes)</li><li>A marker used for usage counts, and the number of events created on this device (with no content)</li><li>Settings (theme, text size, default currency, etc.)</li><li>An app cache for faster loading</li></ul><p>These stay only in your device's browser and are not encrypted. If you share your device with others, please avoid registering payout details. You can erase everything at any time with “Delete all data” in Settings.</p>
+<h3>External communication</h3><ul><li><b>Usage counts</b>: to understand how the app is used and improve it, the app sends PostHog (EU region) the following: that the app was opened, that an event was created (and which number it is on this device), that a shared event was added, that the settle-up screen was opened, which kinds of features were used (receipt scanning, foreign currency, weighted splits, viewing payout details, etc.), and taps on buttons for upcoming features or the support link, along with the option chosen. It uses no cookies for this; to remember “first time on this device” and “how many events were created”, it saves a marker and a count in your browser (with no content). It sends nothing that identifies you. Only ordinary connection information (such as your IP address) is sent, and it is hashed on the server. Event names, member names, amounts and the contents of share links are never sent. Your browser's Do Not Track setting is respected.</li><li><b>Exchange rates</b>: to convert foreign currencies, the app asks ExchangeRate-API (open.er-api.com) or Frankfurter for currency rates. Only ordinary connection information (such as your IP address) is sent — never amounts or member names.</li><li><b>Libraries</b>: icons (Lucide), receipt scanning (Tesseract.js) and QR code creation/scanning (qrcode-generator, jsQR) are loaded from unpkg and jsDelivr. Language data for receipt scanning is downloaded from Tesseract's servers the first time you use scanning.</li><li><b>Hosting</b>: the Service is hosted on GitHub Pages, and GitHub may keep access logs.</li></ul>
 <h3>Receipt photos</h3><p>Reading text from a photo happens entirely on your device. Photos are neither sent nor stored.</p>
 <h3>QR codes</h3><p>Scanning a QR code uses your device's camera. The video is processed on your device only and is never sent or stored. A QR code contains the same content as a share link.</p>
 <h3>Share links</h3><p>A share link contains the event's contents inside the link itself (the part after “#”, which is not sent to the hosting server when the link is opened). Anyone who has the link can see the contents, so be careful who you send it to. You choose whether payout details are included when you create the link; they are not included by default. If you send it via chat apps such as LINE, that service will also receive the contents.</p>

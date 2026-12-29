@@ -340,7 +340,9 @@ tr:`0|Mes comptes
 343|Aucune
 344|Merci ! Cela nous aide à choisir quoi développer.
 345|En savoir plus
-346|Soutenir Let's split`,
+346|Soutenir Let's split
+347|Créer votre propre événement
+348|Créez-en un pour votre prochain voyage ou repas.`,
 howto:`
     <li><b>Créez un événement</b> : saisissez un nom, la devise de règlement et les membres.</li>
     <li><b>Ajoutez un paiement</b> : saisissez le montant et qui a payé, puis répartissez-le avec des coefficients, des pourcentages ou des montants. Pour une devise étrangère, choisissez-la et la conversion est automatique.</li>

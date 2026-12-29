@@ -2,7 +2,7 @@
   "name": "Let's split",
   "short_name": "Let's split",
   "description": "Split bills with weights, currency conversion and receipt scanning.",
-  "lang": "ja",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

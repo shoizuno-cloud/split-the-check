@@ -340,7 +340,9 @@ tr:`0|Mis cuentas
 343|Ninguna
 344|¡Gracias! Nos ayuda a decidir qué desarrollar.
 345|Ver más
-346|Apoyar a Let's split`,
+346|Apoyar a Let's split
+347|Crear tu propio evento
+348|Crea uno para tu próximo viaje o cena.`,
 howto:`
     <li><b>Crea un evento</b>: introduce un nombre, la divisa de liquidación y los miembros.</li>
     <li><b>Añade un pago</b>: introduce el importe y quién pagó, y divídelo con pesos, porcentajes o importes. En otra divisa, elígela y se convierte automáticamente.</li>

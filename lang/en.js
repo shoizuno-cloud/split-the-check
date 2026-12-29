@@ -347,7 +347,9 @@ ui:{
 'どれもいらない':'None of these',
 'ありがとうございます。今後の開発の参考にします。':'Thank you! This helps us decide what to build next.',
 'くわしく見る':'Learn more',
-'Let\'s splitを応援する':'Support Let\'s split'
+'Let\'s splitを応援する':'Support Let\'s split',
+'自分のイベントも作る':'Create your own event',
+'次の旅行や食事の割り勘に、自分のイベントを作れます。':'Make one for your next trip or dinner.'
 },
 howto:`
     <li><b>Create an event</b>: enter a name, the settlement currency and the members.</li>

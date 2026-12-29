@@ -20,3 +20,7 @@ python3 -m http.server 5173
 ## 公開 (GitHub Pages)
 
 Settings → Pages → Source: `Deploy from a branch` → `main` / `(root)`
+
+## 検索向けのページ
+
+`guide/` は検索から来た人向けの静的ページ(英語)です。ページを足したら `sitemap.xml` にも追加します。アプリへのリンクには `utm_source=guide` を付けています。

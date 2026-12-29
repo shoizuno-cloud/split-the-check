@@ -350,7 +350,18 @@ tr:`0|Meine Konten
 353|Ohne Anmeldung, direkt im Browser.
 354|Beleg scannen und Artikel zuordnen
 355|Für jede Person einen anderen Anteil festlegen
-356|Event per Link oder QR-Code teilen`,
+356|Event per Link oder QR-Code teilen
+357|Steht schon das Nächste an?
+358|Starten Sie gleich das nächste Event mit denselben Namen.
+359|Neues Event, gleiche Gruppe
+360|Freunden empfehlen
+361|Alles erledigt. Gut gemacht!
+362|Let's split empfehlen
+363|Sendet nur einen Link zur App, nichts aus Ihren Events
+364|Senden
+365|Nachricht und Link kopiert
+366|Ich nutze Let's split, um Kosten bei Reisen und Essen zu teilen. Auch bei verschiedenen Währungen sieht man, wer wem wie viel schuldet.
+367|Anleitungen und FAQ (auf Englisch)`,
 howto:`
     <li><b>Event erstellen</b>: Name, Abrechnungswährung und Mitglieder eingeben.</li>
     <li><b>Zahlung hinzufügen</b>: Betrag und Zahlende eingeben und dann per Gewichten, Prozenten oder Beträgen aufteilen. Bei Fremdwährungen einfach die Währung wählen – die Umrechnung erfolgt automatisch.</li>

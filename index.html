@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
-<title>Let's split</title>
+<title>Let's split – split group bills in different currencies</title>
 <link rel="canonical" href="https://shoizuno-cloud.github.io/split-the-check/">
 <meta name="description" content="Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom. No sign-up.">
 <meta property="og:type" content="website">
@@ -29,6 +29,7 @@
 <meta name="twitter:title" content="Let's split">
 <meta name="twitter:description" content="Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom. No sign-up.">
 <meta name="twitter:image" content="https://shoizuno-cloud.github.io/split-the-check/icons/og-en.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Let's split", "url": "https://shoizuno-cloud.github.io/split-the-check/", "description": "Split a trip or dinner in different currencies. Assign receipt items, set uneven shares, see who pays whom.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "ja", "ko", "zh-Hans", "zh-Hant", "fr", "de", "es", "pt", "it", "th", "vi", "id"], "image": "https://shoizuno-cloud.github.io/split-the-check/icons/icon-512.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 <style>
 /* ===== Design tokens =====
    色・フォーカス・タップ領域・文字サイズ: デジタル庁デザインシステム
@@ -269,6 +270,7 @@ textarea.input{min-height:96px;resize:vertical;font-size:14px}
 </head>
 <body>
 <div class="shell" id="app"></div>
+<noscript><div class="shell"><main class="view"><h1>Let's split</h1><p>Split a trip or dinner in different currencies. Enter who paid for what, assign receipt items, set uneven shares, and see who pays whom. The app needs JavaScript.</p><p><a href="guide/">FAQ and guides</a></p></main></div></noscript>
 <input type="file" id="file-cam" accept="image/*" capture="environment" hidden>
 <input type="file" id="file-pick" accept="image/*" hidden>
 <input type="file" id="file-qr" accept="image/*" hidden>
@@ -315,6 +317,8 @@ const track=(name,props)=>{try{window.posthog&&posthog.capture(name,props||{})}c
 const _sent=new Set(), trackOnce=(key,name,props)=>{if(_sent.has(key))return;_sent.add(key);track(name,props)};
 const trackFeature=f=>trackOnce('f:'+f,'feature_used',{feature:f}); /* 同じ機能は、ページを開いている間は1回だけ */
 const trackEventCreated=()=>{const c=store.get('wakekko.evCount',null), n=c==null?db.events.length:(+c||0)+1; store.set('wakekko.evCount',n); track('event_created',{nth:Math.min(n,10)})}; /* nth=10は「10個目以降」 */
+/* 紹介リンク。どこから来たかを utm_medium で見分ける: event=共有リンク / result=精算結果のコピー / invite=友だちに教える */
+const refUrl=medium=>location.origin+location.pathname+'?utm_source=referral&utm_medium='+medium;
 const TRIP_PASS_PRICE='€2.99';
 const TIP_URL=''; /* 投げ銭ページ(Ko-fiなど)のURLを入れると、精算画面に「応援する」リンクが出る */
 const PASS_OPTS=[['pdf','精算書をPDF・画像で保存'],['summary','支出のカテゴリ別まとめ'],['theme','イベントのテーマ・カバー写真'],['none','どれもいらない']];
@@ -438,7 +442,7 @@ const saveS=()=>{const {defCur,...o}=S;store.set('wakekko.settings',curChosen?S:
 const setS=(k,v)=>{if(k==='defCur')curChosen=true;S[k]=v;saveS();applyS()};
 applyS();
 const CONTACT='dev-jp@outlook.jp';
-const APP_VERSION='1.12 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
+const APP_VERSION='1.14 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
 /* 外から入ってくるデータ(バックアップ・共有リンク)は、形を確かめてから使う */
 function normEvent(e){
   if(e&&e.closedAt!==undefined&&!Number.isFinite(e.closedAt))delete e.closedAt;
@@ -586,7 +590,7 @@ const go=h=>{location.hash=h};
 window.addEventListener('hashchange',render);
 
 /* ================= 画面 ================= */
-const app=$('#app');
+const app=$('#app'), SITE_TITLE=document.title; /* 検索結果に出る題名。英語のホームだけで使う */
 function header(title,{back,actions=''}={}){
   return `<header class="topbar">${back?`<a class="icon-btn" href="${back}" aria-label="戻る">${icon('chevron-left')}</a>`:'<span style="width:48px"></span>'}<h1>${esc(title)}</h1><div class="actions">${actions||'<span style="width:48px"></span>'}</div></header>`;
 }
@@ -594,7 +598,7 @@ function render(){
   R=parseRoute();
   const key=JSON.stringify(R); const same=key===lastKey; lastKey=key;
   const y=scrollY; closeSheet();
-  document.title="Let's split";
+  document.title=R.v==='home'&&LANG==='en'?SITE_TITLE:"Let's split";
   if(R.v==='import'){importShared(R.data);return}
   if(R.v!=='edit')D=null;
   let html='';
@@ -630,7 +634,7 @@ function viewIntro(){
     <div class="res"><div class="cap">精算</div>${owes('Ana','Mia',m(31,'EUR'))}${owes('Ana','Leo',m(7,'EUR'))}</div></figure>
   <button class="btn block" data-act="ev-new">${icon('plus')}イベントを作る</button><p class="note">登録不要・ブラウザですぐ使えます</p>
   <ul class="feats"><li>${icon('receipt-text')}<span>レシートを読み取り、品目ごとに割り当て</span></li><li>${icon('sliders-horizontal')}<span>負担の割合を人ごとに変えられる</span></li><li>${icon('share-2')}<span>リンクやQRコードでイベントを共有</span></li></ul>
-  ${installCard()}</main>`;
+  ${installCard()}<p class="note"><a href="guide/" hreflang="en">使い方とよくある質問(英語)</a></p></main>`;
 }
 function viewHome(){
   if(!db.events.length)return viewIntro();
@@ -671,16 +675,17 @@ function curOptions(sel){
   const list=[...new Set([...POPULAR,sel,...(rates?Object.keys(rates.table).filter(c=>{try{digits(c);return true}catch{return false}}).sort():[])])];
   return list.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${c} ${esc(curNames.of(c)||'')}</option>`).join('');
 }
-function openNewEvent(){
+/* from: 同じメンバーで次を作るときの、元のイベント(名前と通貨だけを引き継ぐ) */
+function openNewEvent(from){
   sheet(`<h2>イベントを作る</h2>
   <div class="field"><label for="ne-name">イベント名<span class="tag req">必須</span></label><input class="input" id="ne-name" placeholder="例: 沖縄旅行" maxlength="40" autocomplete="off"></div>
-  <div class="field"><label for="ne-cur">精算に使う通貨<span class="tag req">必須</span></label><p class="hint">最終的な精算額はこの通貨で出ます。外貨の支払いは自動で換算します。</p><select class="input" id="ne-cur">${curOptions(S.defCur)}</select></div>
-  <div class="field"><span class="lbl">メンバー<span class="tag req">必須</span></span><p class="hint">2人以上。あとから追加・編集できます。</p><div id="ne-members" class="list" style="margin-bottom:8px">${[0,1].map(()=>memberInput()).join('')}</div>
+  <div class="field"><label for="ne-cur">精算に使う通貨<span class="tag req">必須</span></label><p class="hint">最終的な精算額はこの通貨で出ます。外貨の支払いは自動で換算します。</p><select class="input" id="ne-cur">${curOptions(from?from.cur:S.defCur)}</select></div>
+  <div class="field"><span class="lbl">メンバー<span class="tag req">必須</span></span><p class="hint">2人以上。あとから追加・編集できます。</p><div id="ne-members" class="list" style="margin-bottom:8px">${(from?from.members.map(m=>m.name):['','']).map(memberInput).join('')}</div>
   <button class="btn tonal sm" data-act="ne-addrow">${icon('user-plus')}メンバー欄を追加</button></div>
   <div id="ne-err"></div>
   <button class="btn block" data-act="ne-submit">作成する</button>`);
 }
-const memberInput=()=>`<input class="input ne-m" placeholder="名前" maxlength="20" aria-label="メンバー名" autocomplete="off">`;
+const memberInput=(v='')=>`<input class="input ne-m" value="${esc(v)}" placeholder="名前" maxlength="20" aria-label="メンバー名" autocomplete="off">`;
 
 /* ---- 規約・ポリシー ---- */
 const DOCS_JA={
@@ -739,6 +744,8 @@ function openSettings(){
   <div id="bk-box" hidden style="padding:8px 0"><textarea class="input" id="bk-text" aria-label="バックアップのテキスト" spellcheck="false"></textarea><div class="row2" style="margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-act="bk-do" id="bk-do" hidden>この内容で置き換える</button><button class="btn tonal sm" data-act="bk-save" id="bk-save" hidden>${icon('download')}ファイルに保存</button><span class="hint" id="bk-msg" style="flex:1 1 180px;margin:0"></span></div></div>
   <div class="set-row"><span class="lbl">振込先をすべて削除<small>${nPay}人分が登録されています。支払いの記録は残ります</small></span><button class="btn danger sm" data-act="wipe-pay" ${nPay?'':'disabled'}>削除</button></div>
   <div class="set-row"><span class="lbl">すべてのデータを削除<small>このブラウザに保存した記録をすべて消します。元に戻せません</small></span><button class="btn danger sm" data-act="wipe">削除</button></div>
+  <h3 class="set-h">友だちに教える</h3>
+  <div class="set-row"><span class="lbl">Let's split を紹介<small>アプリのリンクだけを送ります。イベントの内容は含まれません</small></span><button class="btn tonal sm" data-act="invite" data-at="settings">${icon('send')}送る</button></div>
   <h3 class="set-h">ヘルプ・規約</h3>
   <details style="border-bottom:1px solid var(--outline-v)"><summary class="set-link" style="cursor:pointer;list-style:none;border:0">${icon('circle-help')}<span>使い方</span>${icon('chevron-down')}</summary><ol style="padding:0 0 12px 1.4em;margin:0">${L.howto||HOWTO_JA}</ol></details>
   <a class="set-link" href="#/terms">${icon('file-text')}利用規約${icon('chevron-right')}</a>
@@ -765,6 +772,9 @@ function viewEvent(ev,tab){
 }
 /* 共有で受け取ったイベントにだけ出す。この端末で一度でもイベントを作ったら出さない */
 const ownCard=ev=>ev.got&&!store.get('wakekko.firstEvent',0)?`<div class="card"><h3>自分のイベントも作る</h3><p class="sub" style="margin-bottom:8px">次の旅行や食事の割り勘に、自分のイベントを作れます。</p><button class="btn tonal sm" data-act="own-ev">${icon('plus')}イベントを作る</button></div>`:'';
+/* 精算が終わったときに出す、次の利用と友だちへの紹介。at は計測用の場所(done=完了した直後 / settle=精算画面) */
+const nextBtns=(ev,at)=>`<button class="btn block" data-act="repeat-ev" data-id="${ev.id}" data-at="${at}">${icon('repeat')}同じメンバーで次を作る</button><button class="btn outline block" data-act="invite" data-at="${at}" style="margin-top:8px">${icon('send')}友だちに教える</button>`;
+const nextCard=ev=>`<div class="card"><h3>次の割り勘も、ここで</h3><p class="sub" style="margin-bottom:12px">メンバーの名前を引き継いで、次の割り勘をすぐに始められます。</p>${nextBtns(ev,'settle')}</div>`;
 function tabPay(ev){
   if(!ev.payments.length)return `<div class="empty">${icon('receipt-text')}<h3>支払いはまだありません</h3><p>立て替えた支払いを追加すると、ここに並びます。<br>レシートを撮って品目ごとに割り振ることもできます。</p></div>${ownCard(ev)}`;
   const tot=ev.payments.reduce((a,p)=>a+calc(ev,p).totalMinor,0);
@@ -840,15 +850,16 @@ function tabSettle(ev){
   <div class="card"><h3>メンバーごとの内訳</h3><div style="overflow-x:auto"><table class="t"><thead><tr><th>名前</th><th>立替</th><th>負担</th><th>差引</th></tr></thead><tbody>${rows}</tbody></table></div><p class="sub" style="margin-top:8px">差引がプラスなら受け取り、マイナスなら支払いです。</p></div>
   ${foreign.length?`<div class="card"><h3>為替レート</h3><div class="rate-chip">${icon('globe')}<span>${esc(rateStamp())}</span><button class="btn text sm" data-act="rates-refresh">${icon('refresh-cw')}更新</button></div>
   <p class="sub" style="margin:8px 0">外貨の支払い${foreign.length}件は、入力した時点のレートで換算して固定しています。</p><button class="btn tonal sm" data-act="rates-apply">${icon('refresh-cw')}最新レートで再計算する</button></div>`:''}
-  ${ownCard(ev)}
+  ${ev.closedAt||allSent?'':ownCard(ev)}
   ${closeCard}
+  ${ev.closedAt||allSent?nextCard(ev):''}
   ${acctCard}
   ${passCard}
   <div class="row2" style="gap:8px"><button class="btn block" data-act="copy-result">${icon('copy')}結果をコピー</button><button class="btn outline block" data-act="share-link">${icon('qr-code')}メンバーに共有</button></div>`;
 }
 function resultText(ev){
   const b=balances(ev),tr=transfers(b),tot=ev.payments.reduce((a,p)=>a+calc(ev,p).totalMinor,0);
-  return _('【{0}】精算結果',ev.name)+'\n'+_('合計 {0}',fmtMinor(tot,ev.cur))+'\n'+(tr.length?tr.map(x=>`${mname(ev,x.from)} → ${mname(ev,x.to)}  ${fmtMinor(x.v,ev.cur)}`).join('\n'):_('精算不要です'))+'\n\n'+_("(Let's split で計算)");
+  return _('【{0}】精算結果',ev.name)+'\n'+_('合計 {0}',fmtMinor(tot,ev.cur))+'\n'+(tr.length?tr.map(x=>`${mname(ev,x.from)} → ${mname(ev,x.to)}  ${fmtMinor(x.v,ev.cur)}`).join('\n'):_('精算不要です'))+'\n\n'+_("(Let's split で計算)")+'\n'+refUrl('result');
 }
 
 /* ================= 支払い編集 ================= */
@@ -1106,7 +1117,7 @@ let shareSeq=0;
 async function shareUrl(ev,withPay){
   const o=JSON.parse(JSON.stringify(ev)); delete o.done; delete o.me; delete o.closedAt; delete o.got;
   if(!withPay)o.members.forEach(m=>delete m.accts);
-  const base=location.origin+location.pathname;
+  const base=refUrl('event');
   if(window.CompressionStream){
     try{
       const cs=new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'));
@@ -1274,6 +1285,12 @@ document.addEventListener('click',async e=>{
   case 'install-x':store.set('wakekko.noinstall',true);render();break;
   case 'ev-new':openNewEvent();break;
   case 'own-ev':trackFeature('own_event');openNewEvent();break;
+  case 'repeat-ev':{const src=getEv(id); if(!src)break; trackFeature('repeat_'+t.dataset.at); openNewEvent(src); break;}
+  case 'invite':{
+    trackFeature('invite_'+t.dataset.at);
+    const u=refUrl('invite'), text=_("旅行や食事の割り勘に、Let's split を使っています。通貨が違っても、誰が誰にいくら払うかが分かります。");
+    if(navigator.share){try{await navigator.share({title:"Let's split",text,url:u});break}catch(err){if(err?.name==='AbortError')break}}
+    copy(text+'\n'+u,'紹介文とリンクをコピーしました');break;}
   case 'ne-addrow':$('#ne-members').insertAdjacentHTML('beforeend',memberInput());$('#ne-members').lastElementChild.focus();break;
   case 'ne-submit':{
     const name=$('#ne-name').value.trim(), names=[...document.querySelectorAll('.ne-m')].map(x=>x.value.trim()).filter(Boolean);
@@ -1304,7 +1321,10 @@ document.addEventListener('click',async e=>{
   case 'ev-close':{
     const left=transfers(balances(ev)).some(x=>ev.done?.[x.from+'>'+x.to]!==x.v);
     if(left&&!confirm(_('まだ送金済みでない精算があります。完了にしますか？')))break;
-    ev.closedAt=Date.now(); save(); homeTab='done'; go('/'); toast('完了にしました'); break;}
+    ev.closedAt=Date.now(); save(); homeTab='done'; trackFeature('event_done');
+    /* 画面がホームに切り替わったあとに出す(切り替えでシートが閉じるため) */
+    window.addEventListener('hashchange',()=>sheet(`<h2>精算おつかれさまでした</h2><p style="margin-bottom:16px">メンバーの名前を引き継いで、次の割り勘をすぐに始められます。</p>${nextBtns(ev,'done')}<button class="btn text block" data-act="sheet-close" style="margin-top:8px">閉じる</button>`),{once:true});
+    go('/'); toast('完了にしました'); break;}
   case 'ev-reopen':delete ev.closedAt;save();homeTab='open';render();toast('進行中に戻しました');break;
   case 'rates-apply':{
     await refreshRates(true); let n=0;

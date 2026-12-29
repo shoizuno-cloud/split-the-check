@@ -350,7 +350,18 @@ tr:`0|Tài khoản của tôi
 353|Không cần đăng ký, dùng ngay trên trình duyệt.
 354|Quét hóa đơn và chia theo từng món
 355|Đặt phần chia khác nhau cho từng người
-356|Chia sẻ sự kiện bằng liên kết hoặc mã QR`,
+356|Chia sẻ sự kiện bằng liên kết hoặc mã QR
+357|Sắp có chuyến khác?
+358|Bắt đầu ngay sự kiện tiếp theo với cùng tên thành viên.
+359|Sự kiện mới, cùng nhóm
+360|Giới thiệu cho bạn bè
+361|Đã hoàn tất. Tuyệt vời!
+362|Chia sẻ Let's split
+363|Chỉ gửi liên kết đến ứng dụng, không kèm nội dung sự kiện
+364|Gửi
+365|Đã sao chép lời nhắn và liên kết
+366|Mình dùng Let's split để chia chi phí khi đi du lịch và ăn uống. Dù khác loại tiền, vẫn biết ai cần trả ai bao nhiêu.
+367|Hướng dẫn và câu hỏi thường gặp (tiếng Anh)`,
 howto:`
     <li><b>Tạo sự kiện</b>: nhập tên, tiền tệ thanh toán và các thành viên.</li>
     <li><b>Thêm khoản thanh toán</b>: nhập số tiền và người trả, rồi chia theo trọng số, phần trăm hoặc số tiền. Với ngoại tệ, chỉ cần chọn tiền tệ và ứng dụng sẽ tự quy đổi.</li>

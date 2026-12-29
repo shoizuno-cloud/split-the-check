@@ -342,7 +342,15 @@ tr:`0|Tài khoản của tôi
 345|Xem thêm
 346|Ủng hộ Let's split
 347|Tạo sự kiện của riêng bạn
-348|Tạo một sự kiện cho chuyến đi hoặc bữa ăn tiếp theo.`,
+348|Tạo một sự kiện cho chuyến đi hoặc bữa ăn tiếp theo.
+349|Chia chi phí nhóm, kể cả khi khác loại tiền
+350|Nhập số tiền mỗi người đã trả để biết ai cần trả ai bao nhiêu.
+351|Ví dụ
+352|{0} đã trả
+353|Không cần đăng ký, dùng ngay trên trình duyệt.
+354|Quét hóa đơn và chia theo từng món
+355|Đặt phần chia khác nhau cho từng người
+356|Chia sẻ sự kiện bằng liên kết hoặc mã QR`,
 howto:`
     <li><b>Tạo sự kiện</b>: nhập tên, tiền tệ thanh toán và các thành viên.</li>
     <li><b>Thêm khoản thanh toán</b>: nhập số tiền và người trả, rồi chia theo trọng số, phần trăm hoặc số tiền. Với ngoại tệ, chỉ cần chọn tiền tệ và ứng dụng sẽ tự quy đổi.</li>

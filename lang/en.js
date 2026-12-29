@@ -349,7 +349,15 @@ ui:{
 'くわしく見る':'Learn more',
 'Let\'s splitを応援する':'Support Let\'s split',
 '自分のイベントも作る':'Create your own event',
-'次の旅行や食事の割り勘に、自分のイベントを作れます。':'Make one for your next trip or dinner.'
+'次の旅行や食事の割り勘に、自分のイベントを作れます。':'Make one for your next trip or dinner.',
+'通貨が違っても、グループの割り勘がすぐできる':'Split group costs, even in different currencies',
+'払った分を入れるだけ。誰が誰にいくら払うかが分かります。':'Add what each person paid. See who owes whom, and how much.',
+'使用例':'Example',
+'{0}が支払い':'{0} paid',
+'登録不要・ブラウザですぐ使えます':'No sign-up. Works in your browser.',
+'レシートを読み取り、品目ごとに割り当て':'Scan a receipt and assign each item',
+'負担の割合を人ごとに変えられる':'Set a different share for each person',
+'リンクやQRコードでイベントを共有':'Share the event by link or QR code'
 },
 howto:`
     <li><b>Create an event</b>: enter a name, the settlement currency and the members.</li>

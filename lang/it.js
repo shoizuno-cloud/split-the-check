@@ -342,7 +342,15 @@ tr:`0|I miei conti
 345|Scopri di più
 346|Sostieni Let's split
 347|Crea il tuo evento
-348|Creane uno per il tuo prossimo viaggio o la prossima cena.`,
+348|Creane uno per il tuo prossimo viaggio o la prossima cena.
+349|Dividi le spese di gruppo, anche in valute diverse
+350|Aggiungi quanto ha pagato ognuno e scopri chi deve quanto a chi.
+351|Esempio
+352|Ha pagato {0}
+353|Senza registrazione, direttamente nel browser.
+354|Scansiona uno scontrino e assegna ogni voce
+355|Imposta una quota diversa per ogni persona
+356|Condividi l’evento con un link o un codice QR`,
 howto:`
     <li><b>Crea un evento</b>: inserisci un nome, la valuta di saldo e i membri.</li>
     <li><b>Aggiungi un pagamento</b>: inserisci l’importo e chi ha pagato, poi dividilo con pesi, percentuali o importi. Per una valuta estera basta sceglierla e la conversione è automatica.</li>

@@ -342,7 +342,15 @@ tr:`0|Mes comptes
 345|En savoir plus
 346|Soutenir Let's split
 347|Créer votre propre événement
-348|Créez-en un pour votre prochain voyage ou repas.`,
+348|Créez-en un pour votre prochain voyage ou repas.
+349|Partagez les frais du groupe, même en plusieurs devises
+350|Ajoutez ce que chacun a payé et voyez qui doit combien à qui.
+351|Exemple
+352|Payé par {0}
+353|Sans inscription, directement dans le navigateur.
+354|Scannez un ticket et attribuez chaque article
+355|Définissez une part différente pour chacun
+356|Partagez l’événement par lien ou QR code`,
 howto:`
     <li><b>Créez un événement</b> : saisissez un nom, la devise de règlement et les membres.</li>
     <li><b>Ajoutez un paiement</b> : saisissez le montant et qui a payé, puis répartissez-le avec des coefficients, des pourcentages ou des montants. Pour une devise étrangère, choisissez-la et la conversion est automatique.</li>

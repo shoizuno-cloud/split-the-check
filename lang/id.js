@@ -342,7 +342,15 @@ tr:`0|Akun saya
 345|Lihat detail
 346|Dukung Let's split
 347|Buat acara Anda sendiri
-348|Buat satu untuk perjalanan atau makan bersama berikutnya.`,
+348|Buat satu untuk perjalanan atau makan bersama berikutnya.
+349|Bagi biaya grup, meski mata uangnya berbeda
+350|Masukkan yang dibayar tiap orang, lalu lihat siapa berutang ke siapa dan berapa.
+351|Contoh
+352|{0} membayar
+353|Tanpa daftar, langsung di browser.
+354|Pindai struk dan bagi per item
+355|Atur porsi yang berbeda untuk tiap orang
+356|Bagikan acara lewat tautan atau kode QR`,
 howto:`
     <li><b>Buat acara</b>: masukkan nama, mata uang penyelesaian, dan anggota.</li>
     <li><b>Tambah pembayaran</b>: masukkan jumlah dan siapa yang membayar, lalu bagi dengan bobot, persen, atau jumlah. Untuk mata uang asing, cukup pilih mata uangnya dan konversi dilakukan otomatis.</li>

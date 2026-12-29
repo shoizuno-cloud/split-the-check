@@ -114,6 +114,24 @@ a{color:var(--primary)}
 .steps li{counter-increment:s;display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:700;font-size:14px}
 
+/* 初めての人向けの最初の画面 */
+.intro-top{display:flex;align-items:center;justify-content:space-between;padding:max(8px,env(safe-area-inset-top)) 8px 0 16px;font-weight:800;font-size:18px}
+.intro h2{font-size:28px;line-height:1.25;font-weight:800;margin:4px 0 8px;overflow-wrap:break-word;text-wrap:balance}
+html:lang(ja) .intro h2{word-break:auto-phrase}
+html:lang(zh) .intro h2{text-wrap:wrap}
+html:lang(ko) .intro{word-break:keep-all}
+.intro>p{color:var(--on2);line-height:1.5}
+.demo{background:var(--s1);border:1px solid var(--outline-v);border-radius:var(--r-l);padding:10px 16px 12px;margin:14px 0;line-height:1.4}
+.demo figcaption,.demo .cap{color:var(--on2);font-size:13px;font-weight:400;margin-bottom:2px}
+.demo .ln{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0}
+.demo .ln>:first-child{min-width:0;overflow-wrap:anywhere}
+.demo .res{border-top:1px solid var(--outline-v);margin-top:6px;padding-top:6px;font-weight:700}
+.demo .res .lucide{width:18px;height:18px;vertical-align:-3px;margin:0 4px;color:var(--primary)}
+.intro .note{text-align:center;font-size:14px;margin-top:8px}
+.feats{list-style:none;padding:0;margin:24px 0 16px}
+.feats li{display:flex;gap:12px;align-items:center;padding:8px 0}
+.feats .lucide{color:var(--primary)}
+
 /* avatar */
 .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:hsl(var(--h) 70% 90%);color:hsl(var(--h) 65% 22%)}
 .av.sm{width:28px;height:28px;font-size:13px}
@@ -385,7 +403,10 @@ function startI18n(){
 }
 const SUBJECT=()=>encodeURIComponent(_("Let's split へのお問い合わせ"));
 const DFLT={pay:{ja:'支払い',en:'Payment',ko:'결제',zh:'付款','zh-Hant':'付款',fr:'Paiement',de:'Zahlung',es:'Pago',pt:'Pagamento',it:'Pagamento',th:'การชำระเงิน',vi:'Khoản chi',id:'Pembayaran'},
-  rcpt:{ja:'レシート',en:'Receipt',ko:'영수증',zh:'小票','zh-Hant':'收據',fr:'Ticket',de:'Beleg',es:'Recibo',pt:'Recibo',it:'Scontrino',th:'ใบเสร็จ',vi:'Hóa đơn',id:'Struk'}};
+  rcpt:{ja:'レシート',en:'Receipt',ko:'영수증',zh:'小票','zh-Hant':'收據',fr:'Ticket',de:'Beleg',es:'Recibo',pt:'Recibo',it:'Scontrino',th:'ใบเสร็จ',vi:'Hóa đơn',id:'Struk'},
+  /* 最初の画面の使用例。辞書に入れると、利用者が同じ名前を付けた支払いまで翻訳されるため、ここに置く */
+  dinner:{ja:'夕食',en:'Dinner',ko:'저녁 식사',zh:'晚餐','zh-Hant':'晚餐',fr:'Dîner',de:'Abendessen',es:'Cena',pt:'Jantar',it:'Cena',th:'มื้อเย็น',vi:'Bữa tối',id:'Makan malam'},
+  train:{ja:'電車',en:'Train',ko:'기차',zh:'火车','zh-Hant':'火車',fr:'Train',de:'Zug',es:'Tren',pt:'Trem',it:'Treno',th:'รถไฟ',vi:'Tàu hỏa',id:'Kereta'}};
 const dflt=k=>DFLT[k][LANG]||DFLT[k].en;
 const ocrLangs=()=>{const o=S.ocr&&S.ocr!=='auto'?S.ocr:({ja:'jpn',en:'eng',ko:'kor',zh:'chi_sim','zh-Hant':'chi_tra',fr:'fra',de:'deu',es:'spa',pt:'por',it:'ita',th:'tha',vi:'vie',id:'ind'})[LANG];return o==='eng'?'eng':o+'+eng'};
 
@@ -397,7 +418,7 @@ function applyS(){const r=document.documentElement;S.theme==='system'?r.removeAt
 const setS=(k,v)=>{S[k]=v;store.set('wakekko.settings',S);applyS()};
 applyS();
 const CONTACT='dev-jp@outlook.jp';
-const APP_VERSION='1.10 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
+const APP_VERSION='1.11 (2026-12-29)', ISSUES='https://github.com/shoizuno-cloud/split-the-check/issues';
 /* 外から入ってくるデータ(バックアップ・共有リンク)は、形を確かめてから使う */
 function normEvent(e){
   if(e&&e.closedAt!==undefined&&!Number.isFinite(e.closedAt))delete e.closedAt;
@@ -578,7 +599,21 @@ function onRates(){
 
 /* ---- ホーム ---- */
 let homeTab='open';
+/* イベントがまだない人に、何ができるかを例で見せる。3人で割ると1人€38(換算は例) */
+function viewIntro(){
+  const m=(v,c)=>new Intl.NumberFormat(LOCALE,{style:'currency',currency:c,minimumFractionDigits:0,maximumFractionDigits:0}).format(v);
+  const paid=(t,who,amt)=>`<div class="ln"><span><b>${esc(dflt(t))}</b> <span class="sub">${esc(_('{0}が支払い',who))}</span></span><span class="amount">${amt}</span></div>`;
+  const owes=(a,b,amt)=>`<div class="ln"><span>${a}${icon('arrow-right')}${b}</span><span class="amount">${amt}</span></div>`;
+  return `<div class="intro-top"><h1 style="font-size:inherit">Let's split</h1><div style="display:flex"><button class="icon-btn" data-act="qr-scan" aria-label="QRコードで追加">${icon('scan-qr-code')}</button><button class="icon-btn" data-act="settings" aria-label="設定">${icon('settings')}</button></div></div>
+  <main class="view intro"><h2>通貨が違っても、グループの割り勘がすぐできる</h2><p>払った分を入れるだけ。誰が誰にいくら払うかが分かります。</p>
+  <figure class="demo"><figcaption>使用例</figcaption>${paid('dinner','Mia',`${m(60,'GBP')} <span class="sub">≈ ${m(69,'EUR')}</span>`)}${paid('train','Leo',m(45,'EUR'))}
+    <div class="res"><div class="cap">精算</div>${owes('Ana','Mia',m(31,'EUR'))}${owes('Ana','Leo',m(7,'EUR'))}</div></figure>
+  <button class="btn block" data-act="ev-new">${icon('plus')}イベントを作る</button><p class="note">登録不要・ブラウザですぐ使えます</p>
+  <ul class="feats"><li>${icon('receipt-text')}<span>レシートを読み取り、品目ごとに割り当て</span></li><li>${icon('sliders-horizontal')}<span>負担の割合を人ごとに変えられる</span></li><li>${icon('share-2')}<span>リンクやQRコードでイベントを共有</span></li></ul>
+  ${installCard()}</main>`;
+}
 function viewHome(){
+  if(!db.events.length)return viewIntro();
   const open=db.events.filter(e=>!e.closedAt), closed=db.events.filter(e=>e.closedAt).sort((a,b)=>b.closedAt-a.closedAt);
   if(!closed.length)homeTab='open';
   const cards=(homeTab==='done'?closed:open).map(ev=>{
@@ -586,9 +621,7 @@ function viewHome(){
     return `<a class="row-link" href="#/e/${ev.id}/pay"><span class="av" style="--h:215">${icon('users','')}</span><span class="grow"><span class="t">${esc(ev.name)}</span><br><span class="sub">${ev.members.length}人 ・ ${ev.payments.length}件 ・ ${ev.cur}</span>${ev.closedAt?`<br><span class="tag">${icon('check')}${_('完了日 {0}',new Date(ev.closedAt).toLocaleDateString(LOCALE))}</span>`:''}</span><span class="amount">${fmtMinor(tot,ev.cur)}</span>${icon('chevron-right')}</a>`;
   }).join('');
   return `<div class="large-title" style="padding-top:max(24px,env(safe-area-inset-top));display:flex;gap:8px;align-items:flex-start"><div style="flex:1;min-width:0"><h2>Let's split</h2><p>傾斜も為替もレシートも。割り勘をスムーズに。</p></div><div style="display:flex;margin:-4px -8px 0 0"><button class="icon-btn" data-act="qr-scan" aria-label="QRコードで追加">${icon('scan-qr-code')}</button><button class="icon-btn" data-act="settings" aria-label="設定">${icon('settings')}</button></div></div>
-  <main class="view">${installCard()}${db.events.length?`${closed.length?`<div class="seg" role="radiogroup" aria-label="イベント" style="margin-bottom:12px">${[['open',`進行中 ${open.length}`],['done',`完了 ${closed.length}`]].map(([v,l])=>`<button role="radio" aria-checked="${homeTab===v}" data-act="home-tab" data-v="${v}">${l}</button>`).join('')}</div>`:'<h3 class="h3">イベント</h3>'}${cards?`<div class="list">${cards}</div>`:`<div class="empty">${icon('circle-check')}<p>進行中の会計はありません</p></div>`}`:
-    `<div class="empty">${icon('hand-coins')}<h3>まずはイベントを作りましょう</h3><p>旅行・飲み会・ランチなど、割り勘したい集まりごとに作ります。</p>
-     <ol class="steps"><li>メンバーを登録する</li><li>立て替えた支払いを記録する</li><li>「精算」で誰が誰にいくら払うか確認する</li></ol><button class="btn tonal" data-act="qr-scan" style="margin-top:16px">${icon('scan-qr-code')}QRコードで追加</button></div>`}
+  <main class="view">${installCard()}${closed.length?`<div class="seg" role="radiogroup" aria-label="イベント" style="margin-bottom:12px">${[['open',`進行中 ${open.length}`],['done',`完了 ${closed.length}`]].map(([v,l])=>`<button role="radio" aria-checked="${homeTab===v}" data-act="home-tab" data-v="${v}">${l}</button>`).join('')}</div>`:'<h3 class="h3">イベント</h3>'}${cards?`<div class="list">${cards}</div>`:`<div class="empty">${icon('circle-check')}<p>進行中の会計はありません</p></div>`}
   </main>
   <button class="btn fab home" data-act="ev-new">${icon('plus')}イベントを作る</button>`;
 }
@@ -1387,7 +1420,8 @@ document.addEventListener('change',e=>{
 });
 
 /* ================= 起動 ================= */
-window.addEventListener('load',async()=>{
+/* load ではなく DOMContentLoaded: 計測スクリプトの読み込みを待たずに画面を出す */
+window.addEventListener('DOMContentLoaded',async()=>{
   await loadLang(); startI18n();
   render(); refreshRates();
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
